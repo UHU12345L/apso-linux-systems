@@ -6,7 +6,7 @@ Year: 2025-2026
 
 ## 📄 Description
 Complete coursework for APSO, covering Linux shell administration
-and C systems programming. Divided into two partials:
+and C systems programming. Divided into three partials:
 
 - **Partial 1 (Shell):** Linux administration, shell scripting,
   chmod, find, pipes, redirection, cron, user/group/quota management
