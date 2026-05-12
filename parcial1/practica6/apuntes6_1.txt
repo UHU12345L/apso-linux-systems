@@ -1,0 +1,130 @@
+EJERCICIO 1
+laura.mata@polifemo:~$ mkdir -p prac6/prac6 prac6/fuentes/tmp1 prac6/fuentes/tmp2 prac6/guiones
+
+EJERCICIO 2
+laura.mata@polifemo:~$ joe .profile
+GUION=$HOME/prac6/guiones
+
+laura.mata@polifemo:~$ . ./.profile
+
+
+EJERCICIO 3
+laura.mata@polifemo:~$ cd prac6/guiones
+laura.mata@polifemo:~/prac6/guiones$ joe tratafichero
+#!/bin/bash
+
+if [ -f $1 ]  
+then  
+        more $1
+elif [ -d $1 ] 
+then 
+        ls -la $1
+else
+        echo $1
+fi
+
+ctrl+k x (hice ctrl+c y)
+
+EJERCICIO 4
+laura.mata@polifemo:~/prac6/guiones$ cd ..
+laura.mata@polifemo:~/prac6$ cd prac6
+SE ME OLVIDO
+laura.mata@polifemo:~/prac6/prac6$ chmod u+x ../guiones/tratafichero
+laura.mata@polifemo:~/prac6/prac6$ ../guiones/tratafichero $HOME/prac2/f1.txt
+laura.mata@polifemo:~/prac6/prac6$ ../guiones/tratafichero $GUION
+
+EJERCICIO 5
+laura.mata@polifemo:~/prac6/prac6$ cd ..
+laura.mata@polifemo:~/prac6$ cd guiones
+laura.mata@polifemo:~/prac6/guiones$ joe fpfinal
+#!/bin/bash
+if [ $# -ne 3 ]
+then
+        echo "Se necesitan al menos tres parametros"
+
+elif [ ! -d $1 ] || [ ! -d $3 ]
+then
+        echo "El primer y tercer parámetro han de ser director
+else
+        find $1 -type l -name "$2" -printf "%f\n" 2>/dev/null
+
+fi
+
+laura.mata@polifemo:~/prac6/guiones$ chmod u+x fpfinal
+laura.mata@polifemo:~/prac6/guiones$ ./fpfinal /home "[ABCDEFGHIJKLMNÑOPQRSTUVWXYZ]*" ../fuentes
+
+EJERCICIO 6
+laura.mata@polifemo:~/prac6$ cd guiones
+laura.mata@polifemo:~/prac6/guiones$ joe mtam
+
+#!/bin/bash
+if [ $# -ne 2 ] 
+then 
+        echo "Error 2 parametros"
+
+elif  [ ! -d $1 ]
+then 
+        echo "Error primero no directorio"
+
+else
+        for f in $(find $1 -name $2)
+        do
+        ls -s $f 
+        done
+
+fi
+
+
+EJERCICIO 7
+laura.mata@polifemo:~/prac6/guiones$ joe anida
+
+#!/bin/bash
+
+echo "Introduce un numero"
+read N
+RUTA=$1
+i=1
+while [ $i -le -N ]
+do
+        mkdir -p $RUTA
+        RUTA=$RUTA/$1
+        i=$((i+1))
+done
+
+laura.mata@polifemo:~/prac6/guiones$ chmod u+x anida
+laura.mata@polifemo:~/prac6/guiones$ cd ~/prac6/fuentes/tmp2
+
+laura.mata@polifemo:~/prac6/fuentes/tmp2$ ../../guiones/anida p6
+Introduce un numero
+2
+
+EJERCICIO 8
+laura.mata@polifemo:~/prac6/fuentes/tmp2$ cd ..
+laura.mata@polifemo:~/prac6/fuentes$ cd ..
+laura.mata@polifemo:~/prac6$ cd guiones
+laura.mata@polifemo:~/prac6/guiones$ joe opcion
+
+#!/bin/bash
+until false
+do
+
+        echo "Introduce una palabra"
+        read pal
+
+        case $pal in 
+
+                .) break ;;
+                "[0-9]*") echo $pal >> numero ;;
+                "[AEIOUaeiou]*") echo $pal >> vocal ;;
+                *) echo $pal >> otro ;;
+        esac
+done
+
+laura.mata@polifemo:~/prac6/guiones$ chmod u+x opcion
+
+EJERCICIO 9
+laura.mata@polifemo:~/prac6/guiones$ chmod u+rw-x,g+r-wx,o-rw+x ~/prac6/fuentes/tmp1 ~/prac6/fuentes/tmp2
+
+EJERCICIO 10
+laura.mata@polifemo:~/prac6/guiones$ ps -u laura.mata | wc -l
+

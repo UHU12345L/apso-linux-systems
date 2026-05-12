@@ -1,0 +1,49 @@
+cat normal: cat>, cat son borrar lo anterior: cat>>
+EJERCICIO 1
+laura.mata@polifemo:~$ mkdir -p prac4/prac41 prac4/prac42/tmp1 prac4/prac42/tmp2 prac4/prac43
+
+EJERCICIO 2
+laura.mata@polifemo:~/prac4/prac43$ chmod go-rwx .. ../prac42 ../prac42/tmp[12] 
+
+EJERCICIO 3
+laura.mata@polifemo:~/prac4/prac43$ cd ../prac42
+laura.mata@polifemo:~/prac4/prac42$ cat > tmp1/prueba
+
+laura.mata@polifemo:~/prac4/prac42$ cat > tmp1/prueba
+Este es un fichero de prueba
+SALIR CON ctrl+D
+laura.mata@polifemo:~/prac4/prac42$ cat >> tmp1/prueba
+Esta frase se ha añadido después
+
+EJERCICIO 4
+laura.mata@polifemo:~/prac4/prac42$ set|head -52
+laura.mata@polifemo:~/prac4/prac42$ echo $PATH
+
+EJERCICIO 5
+laura.mata@polifemo:~/prac4/prac42$ ORIGEN="/home/so/velez/MI"
+laura.mata@polifemo:~/prac4/prac42$ DESTINO1="/home/laura.mata/prac4/prac42/tmp1"
+laura.mata@polifemo:~/prac4/prac42$ DESTINO2="/home/laura.mata/prac4/prac42/tmp2"
+
+laura.mata@polifemo:~/prac4/prac42$ echo $DESTINO1
+/home/laura.mata/prac4/prac42/tmp1
+laura.mata@polifemo:~/prac4/prac42$ echo $DESTINO2
+/home/laura.mata/prac4/prac42/tmp2
+
+CUIDADO CON NO PONER $
+laura.mata@polifemo:~/prac4/prac42$ cp $ORIGEN/*p*.txt $DESTINO1
+
+EJERCICIO 6
+
+EJERCICIO 7
+
+EJERCICIO 8
+
+EJERCICIO 9
+
+EJERCICIO 11
+
+EJERCICIO 12
+
+EJERCICIO 13
+
+EJERCICIO 14

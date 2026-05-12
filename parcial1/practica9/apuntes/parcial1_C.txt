@@ -1,0 +1,470 @@
+PRACTICAS 1/2/3/4 C
+COMPROBAR SIEMPRE ERRORES PARA EXAMEN, QUITA NOTA NO HACERLO (ESCRIBIR, LEER...)
+
+un ejecutable puede trabajar en multiples procesos
+cada proceso tiene un identificador: pid
+creacion de procesos linux es jerarquica (todo proceso tiene padre)
+proceso: instancia al programa en ejecucion
+
+no sale ningun mensaje hasta q encuentre \n
+
+
+consultar include en man
+MI PRIMER PROGRAMA EN C:
+
+
+generar ejecutabke: abro terminal
+laura@laura-IdeaPad-Slim-3-15IRH8:~/Escritorio/prog_apso$ cc ejemplo_ffork.c
+ejemplo_ffork.c: In function ‘main’:
+ejemplo_ffork.c:4:12: error: ‘format’ undeclared (first use in this function)
+    4 |     printf(format: "Hola mundo en C\n");
+      |            ^~~~~~
+ejemplo_ffork.c:4:12: note: each undeclared identifier is reported only once for each function it appears in
+ejemplo_ffork.c:4:18: error: expected ‘)’ before ‘:’ token
+    4 |     printf(format: "Hola mundo en C\n");
+      |           ~      ^
+      |                  )
+laura@laura-IdeaPad-Slim-3-15IRH8:~/Escritorio/prog_apso$ ls
+ejemplo_ffork.c
+laura@laura-IdeaPad-Slim-3-15IRH8:~/Escritorio/prog_apso$ ./ejemplo_ffork.c
+bash: ./ejemplo_ffork.c: Permiso denegado
+
+CADA VEZ: 
+laura@laura-IdeaPad-Slim-3-15IRH8:~/Escritorio/prog_apso$ cc ejemplo_ffork.c
+
+
+    printf("Hola mundo en C soy el proceso %d y mi padre es %d\n, getpid()");
+
+%d decir que voy a meter un numero
+
+HACER SIEMPRE MAKEFILE Y SABER QUE HACE, LA ESTRUCTURA....
+new file Makefile: all: ejemplo_ffork
+ejemplo_ffork: ejemplo_ffork.c
+	cc ejemplo_ffork.c -o ejemplo_ffork
+laura@laura-IdeaPad-Slim-3-15IRH8:~/Escritorio/prog_apso$ make
+make: *** No se especificó ningún objetivo y no se encontró ningún makefile.  Alto.
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~/Escritorio/prog_apso$ make
+cc ejemplo_ffork.c -o ejemplo_ffork
+
+
+ cabeceras del man de las instrucciones que haga
+FORK: llamada al sistema que cra copia identica del proceso en ejecucion
+int main(){
+    printf("Hola mundo en C soy el proceso %d y mi padre es %d\n", getpid(), getppid());
+    fork();
+    printf("Detras del fork oy el proceso %d y mi padre es %d\n", getpid(), getppid());
+}
+
+lo que he hecho:
+tengo ejemplo_ffork.c, hace fork que crea otro proceso con lo mismo (es una copia), los dos siguen su camino, son dos procesos ejecutandose
+fork devuekve pid del hijo si estoy en el proceso invocador o 0 si es el creado (cada uno responde un valor distinto del fork)
+
+COMO COMPILAR:
+laura@laura-IdeaPad-Slim-3-15IRH8:~/Escritorio/prog_apso$ make
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~/Escritorio/prog_apso$ ./ejemplo_ffork 
+Hola mundo en C soy el proceso 9629 y mi padre es 5948
+Soy el padre,  el proceso 9629 y mi padre es 5948
+Soy la copia,  el proceso 9630 y mi padre es 9629
+
+padre ponga a funcionar a hijo: hacer que copia tome el codigo del proceso hijo (padre se replica pero con codigo hijo):  lo hago con execl
+
+lo que haya en mi codigo despues de execl nunca se ejecuta porque hace que se borre todo y esté ahí lo del hijo
+
+mi objetivo: que padre lance a hijo, son procesos independientes que se ejecutan a la vez
+
+printf("Hola mundo en C soy padre %d y mi padre es %d\n", getpid(), getppid());
+    int vpid = fork(); // valor que devuelve el fork, me copio
+
+    if (vpid == 0)
+    {
+        //codigo que ejecuta la copia
+    //copia se transforma en el hijo
+        //execl(ruta_a_ejecutable, nombre_ejecutable), parametros que le paso)
+        execl("hijo", "hijo", NULL);
+        printf("Si esto sale ha fallado execl\n");
+
+    }
+    else //podemos quitarlo porque no se ejecuta tras execl
+    {
+        printf("Soy el padre,  el proceso %d y mi padre es %d\n", getpid(), getppid());
+    }
+    laura@laura-IdeaPad-Slim-3-15IRH8:~/Escritorio/prog_apso$ ./padre
+Hola mundo en C soy padre 10688 y mi padre es 5948
+Soy el padre,  el proceso 10688 y mi padre es 5948
+Soy el proceso hijo con el proceso 10689 y mi padre es 2025
+
+
+ir checkenado todo lo que hago, toda la llamada al sistema. man: apartado de errores. transformar numero de error en mensaje de error con perror (visualiza ultimo error ocurrido). ej: if (v==-1) perror("error en execl");
+
+cualquier proceso interno tiene tabla de canales: array con descriptores de ficheros.  (0, 1, 2 ocupados por teclado,pantalla,pantalla)
+
+FICHEROS
+open: 
+	- w_wronly para escribir
+	- o_creat: si no existe crealo
+	- permisos
+open devuelve un numero (descriptor del fichero) y busca primera posicion libre en tabla de canales 
+
+write....
+close
+
+tengo el control mientras soy la copi ay puedo redireccionar la salida
+close(1); //cierra lo que hay en posicion 1 de l atable
+        open("f1", O_WRONLY | O_CREAT, 0600);
+        
+CLASE 2 C
+SINCRONIZAR
+Tengo 3 procesos que ejecutan instrucciones a la vez
+Quiero que algunas instrucciones de algunos procesos ocurran antes q otros, quiero tener el orden que yo quiera
+
+Me creo 3 procesos A, B, C. A es padre de B y C
+A: int vpid=fork(); //hago copia de mi mismo
+cada vez que hago llamada al sistema, miro que codigo de error ha podido generar
+A lanza a B
+    int vpid=fork(); //hago copia de mi mismo
+    if(vpid==0){
+        execl("B","B",NULL); //la copia de A se transforma en B
+        perror("Error en el execl: "); 
+        exit(-1); //evitar que siga haciendo cosas si execl mal
+
+    }else if(vpid==-1){
+        perror("Error de fork");
+    }
+ 
+ orden mensajes (no siempre mismo, lo basico): todo lo de padre, hijo1, hijo2 (Soy el proceso A, con pid 6722
+A:  he creado a B con pid 6723
+A:  he creado a C con pid 6724
+finaliza A
+Soy el proceso B, con pid 6723
+Soy el proceso C, con pid 6724)
+
+ sincronizar padres e hijos:
+orden para que espere hasta que termine alguno de sus hijos: wait() y me devuelve pid del proceso que ha terminado; (Soy el proceso A, con pid 6925
+A:  he creado a B con pid 6926
+A:  he creado a C con pid 6927
+Soy el proceso B, con pid 6926
+Soy el proceso C, con pid 6927
+finaliza A)
+si quiero que espere hasta que terminen todos los hijos pongo un wait por hijo
+
+generar numeros aleatorios para tiempo aleatorios: rand(), modificar semilla para numeros aleatorios distintos: srand(getpid()). (Soy el proceso A, con pid 7895
+A:  he creado a B con pid 7896
+A:  he creado a C con pid 7897
+Soy el proceso B, con pid 7896
+Soy el proceso C, con pid 7897
+Fin de C
+A: Ha terminado 7897
+Fin de B
+A: Ha terminado 7896
+finaliza A)
+
+cuando hijo termina e puede devolver un valor al padre: el que devuelva en return o en exit. padre recoge valor: "int retorno; //variable donde almaceno lo que me da hijo
+    int fin=wait(&retorno);" porque es puntero a lo que me devuelve padre  en exit. tengo que distinguir si han matado a hijo o me ha devuelto un valor. en el mismo entero en dos mitades me devuelve señal|exit (mirar man wait: wifiexited hijo ha terminado normal, wifistatus, wifisignaled si no terminado normal....):     
+    if(WIFEXITED(retorno)) {
+        printf("Ha terminado %d esperando %d\n", fin, WEXITSTATUS(retorno));
+    
+    }else if(WIFSIGNALED(retorno)){
+        printf("Lo mata la señal %d\n", WTERMSIG(retorno));
+    }else {
+        printf("Termina no bien\n");
+    }
+matar a un proceso usando ps -u o killall (nombre_matar):
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ killall B
+
+sincronizar otros:
+kill -l me dice todas las señales del sistema
+si un proceso recibe una señal y no sabe que tiene que hacer se muere
+señal 10 y 12 que son de usuario 1 y 2
+preparar una señal: funcion para que quiero hacer cdo llegue la señal (void y sin argumentos) y     signal(señal_llega, funcion_señal);
+
+crtl+c manda señal 2
+
+matar con mas control: sigaction(struct_sig_action(numero de señal), puntero_a_variable_structsigaction) (    struct sigaction s10;s10.sa_flags=0;
+    s10.sa_handler=R10;sigaction(10,&s10,NULL);)
+
+sleep me devuelve los segundos que faltaban por esperar si el proceso recibe una señal
+
+Sleep infinitos: pause(), hasta que llega una señal. mandar una señal desde un proceso: kill(pid, nºseñal), pero necesito el pid
+proteger pause si señal llega antes de lo que esperaba: int llega10=0; void R10(){llega10=1;} if(!llega10) hago pause. si lo pongo a 1 es que ha llegado
+
+ alarma es señal que se manda proceso a si mismo, señal de alarma es 14, llega transcurrido un tiempo. asi puedo hacer bucles de x segundos: (int llega14;
+
+void R14(){
+    printf("Ha llegado la señal 14\n");
+    llega14=1; //true
+}
+
+int main(){
+    struct sigaction s10;
+    s10.sa_flags=0;
+    s10.sa_handler=R10;
+
+    signal(10, R10);
+    sigaction(10,&s10,NULL);
+
+    signal(14,R14);
+    alarm(3); //a partir de ahora en 3s me llega la señal 14
+
+    printf("Hola soy el proceso %d\n", getpid());
+
+    int contador=0;
+    while (!llega14){ //mientras cierto
+        printf("Haciendo cosas\n");
+        contador++;
+    }
+    printf("cuantos: %d\n",contador);
+    return 0;
+})
+ 
+ Si quiero que un priceso no empiece hasta que otro diga??
+ 
+ PRACTICA 5
+Entender como organizar flujo de señales, flujo informacion, comunicar procesos, y lo que pasa entre distintos .c y todas las formas de hacerlo
+señal puede avisar de distintos eventos pero no mandar informacion??
+poner info A en un sitio accesible para B: poner info en un archivo binario(FIFO Y PIPES)
+comunicar procesos para que se envien informacion con FIFO:
+VER PDF MAEJO BASICO DE ARCHIVOS Y DIRECTORIOS (ABRIR,CERRAR,LEER,ESCRIBIR)
+open("f1",modo) modo=leer,escribir. open abre archivo y me devuelve un int que es un apuntador a posicion de tabla de canales donde se ha abierto el archivo
+close(int_apuntador)
+read(int_apuntador,&donde_guardas_lo_q_leo, nºbits_leo)
+ficherro binario son bits y yo interpreto lo que saco
+sizeof(tipo) me devuelve bits que ocupa ese tipo(lo pongo en nºbits_leo) o puedo hacer sizeof(donde_guardas_lo_q_leo)
+donde_guardas_lo_q_leo es una variable
+write(int_apuntador,&donde_guardas_lo_q_leo, nºbits_leo)
+
+FIFO:fichero especial para que los procesos se comuniquen, cdo escribo lo hago siempre al final de la info que ya hay. se lee siempre primero lo que hay delante del todo y cdo se lee se elimina. no puedo leer dos veces la misma info
+
+ayudas en man: man read, man 2 write, man 7 pipe, man 7 fifo, man 3 mkfifo
+
+flujo info B a C por fifo1, la fifo la crea A antes de crear a hijos (padre de B y C)
+B escribe y C  lee
+
+mkfifo("nom",permisos)
+permisos: 0600 es lectura y escritura para propietario
+con ls -l compruebo que se ha creado
+borrar: rm nom_fifo o incluir limpiafifo en Makefile y despues hacer make limpiafifo o unlink("fifo1"); al final de padre (si no quiero que este fifo despues)
+
+si una fifo se abre para lectura/escritura se queda orden parada hasta que otro lo abra para hacer lo contrario sobre misma fifo. si abro para escribir, otro tiene que abrir para leer o se queda pillado
+O_WRONLY escritura
+O_RDWR lectura+escritura
+O_RDONLY leer
+
+operacion de lectura se queda esperando a que llegue info si no hay info disponible
+puedo escribir o leer muchas veces antes de cerrar (no tengo que abrir y cerrar cada vez que quiero escribir o leer)
+
+el que lee se espera al que el que escribe termine(siempre??)
+
+si voy a hacer escritura poner en preparado por si me llega una señal SIGPIPE (13) (aborta escritura) para que no me mate:  " int llega13=0;
+void R13(){
+    printf("LLega la señal 13\n");        // si nadie mas va a escribir quiero salir
+ llega13=1; 
+}  
+main:
+signal(13, R13);
+int mipid=getpid();
+    for(int i=0;i<5;i++){
+ write(f1, &mipid, sizeof(int));
+    if(llega13) {
+        i=6;
+    }else{
+    printf("B: pid enviado a fifo \n");
+
+    }
+    }
+   "
+read en fifo vacio se queda parado siempre y cuando alguien tenga intencion de escribir algo, si no hay intencion devuelve 0 (lee 0) y sigue con lo que le quede en codigo
+para saber si he leido: "    int pidb;
+    if(read(f1, &pidb, sizeof(int))>0 ){
+        printf("C ha leido \n");
+    } else{
+        printf("c: no hay quien quiera escribir\n");
+    }"
+" int f1=open("fifo1",O_WRONLY);
+    sleep(2);
+    printf("B: fifo abierta para escribir \n");"
+  
+  "int mipid=getpid();
+    write(f1, &mipid, sizeof(int));"
+   
+   "int pidb;
+    read(f1, &pidb, sizeof(int));
+    printf("C: he leido %d\n",pidb);"
+    
+"#include <stdio.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+#include <fcntl.h>
+#include<sys/stat.h>
+
+int main(){
+    printf("Soy el proceso B con pid %d\n", getpid());
+
+    int f1=open("fifo1",O_WRONLY);
+    sleep(2);
+    printf("B: fifo abierta para escribir \n");
+
+    printf("Fin del proceso B \n");
+    close(f1);
+
+    return 0;
+}"
+
+"    if(unlink("fifo1")==-1) perror("Error al borrar la fifo");"
+
+PIPE:
+- como una fifo (mismas caracteristicas) pero no es perceptible en el sistema de archivos
+- es un archivo temporal para conectar dos procesos que tengan parentesco
+orden pipe crea tuberia en el proceso que se crea:
+- pipe(array) con int array[n]; obtiene un putero para leer y otro para escribir desde donde estoy
+- fifo era un canal donde puedo leer y escribir (tabla de canales). pipe en el canal de fifo ocupa un espacio para lectura_pipe y otro para escritura_pipe, que se guarda en array[0] y array[1].
+- le doy lectura_pipe al otro proceso con el que quiero conectarme
+- dup duplica una posicion de la tabla de canales y me dice donde 
+- antes de hacer execl: 
+	 //estoy en la copia, me he replicado a mi mismo
+        //aqui estoy comunicado, con execl ya no porq solo se conserva T,P,P
+        //quiero el puntero de lectua en alguna de esas tres posiciones, borro la de errores (close(2);) (entonces pos_table es 2 para read)y hago dup pero no puede hacer perror
+- leer tuberia: read(pos_tabla, &var, seizeof(var));
+- escribir en tuberia: write(tubo[1],&var,sizeof(var));
+     
+"    int tubo[2];
+    pipe(tubo);
+    ...
+    close(2);
+    dup tubo[0];
+    execl("B", "B", NULL); //sustituye A por B
+"
+para que A no pueda escribir poner en A: "close(tubo[0]);"
+- si nadie lee proceso que escribe muere? PONER SIEMPRE SIGPIPE(13)
+pantalla y teclado:/dev/tty
+- error de open se hace con printf, no con perror
+
+Un proceso le puede pasar info a otro durante la creacion (cuando lo ejecuto):
+- en main tengo que tener (int argc, char*argv[]) contador de argumentos y su valor
+"int main(int argc, char*argv[])
+{
+    for (int i=0;i<argc;i++){
+        printf("El argumento %d, vale %s\n",i,argv[i]);
+    }"
+y si lo hago en hijo, cuando ceo hijo en el padre tengo que hacer "        execl("B", "B", "p1","p2","p3",NULL); //sustituye A por B"
+
+- transformar cualquier cosa en cadena ejemplo: char cad[10]; sprintf(cad,"%d",getpid());
+- tranformar cadena en entero: atoi
+
+PRACTICA 6
+quiero un flujo de informacion, no un solo mensaje sino varios
+es para asegurarme que info que leo no es lo que yo he escrito, por eso no puedo usar una estructura de las de antes. podria haber usado mas de una fifo/pipe para que en cada una escriba y lea uno de los procesos que quiero comunicar
+
+colas de mensajes: estructura de datos que crea el so en memoria y que permite albergar info. tiene caracts de cola (lo que lleva se coloca al final, y leo desde el principio, igual q fifo/pipe). no puedo meter un dato simple, tengo que meter struct con campo identificador del tipo de mensaje que es un long. ej: struct mtipo1{long tipo; char ch;} meto en la lista "cajitas" con numero y dato, numero me indica tipo, puedo sacar el mas reciente/antiguo de cada tipo. puedo hacer q b lea tipo 1 y c lea tipo 2 por ejemplo, asi soluciono problema de que leo lo que quiero leer
+
+acceder a cola de mensajes: msgget accede a cola de mensajes si existe y si no existe me pide info para crearlas, devuelve un entero que es identificador de cola. pide identificador para la cola y permisos o flags (0600 | IPC_CREAT). ftok genera nombre para poner en el identificador de la cola (key_t clave= ftok("ruta", num);) poner como ruta "./Makefile"
+
+saber colas creadas: ipcs -q
+borrar cola desde terminal: ipcrm -q msqid_de_cola
+borrar cola desde codigo: msgctl(cola1, IPC_RMID, NULL);
+escribir: msgsnd(identificador_cola_escribir, variable_escribir, sizeof(lo otro q no es long, como_comporta) como_comporta: 0 para esperar (si lo utilizo se que he sacado cosas), IPC_NOWAIT si no quiero esperar (hacer int recibido=msgrcv...;     if(recibido!=-1){
+        printf("He retirado %d de la cola del tipo %ld\n", info.numero, info.tipo);
+
+    } else printf("No hay nada que sacar de la cola\n");)
+
+msgrcv
+
+leer: añado antes de esperar/no 0 para mas antiguo y otro numero es el tipo
+par avarios tipos: -2, si quiero tipo 1 y tipo 0 por ejemplo
+
+ej: "struct mtipo1{
+    long tipo;
+    int numero;
+};     struct mtipo1 info; info.tipo=1;
+    info.numero=10;     msgsnd(cola1, &info, sizeof(info)-sizeof(long));
+" distintoen c: "msgrcv(cola1, &info, sizeof(info)-sizeof(long), 1, 0);" "    //envio numeros con tipo 3 a a
+    for(int i=0;i<2;i++){
+        sleep(1);
+        info.tipo=3;
+        info.numero=100;
+        msgsnd(cola1, &info, sizeof(info)-sizeof(long), IPC_NOWAIT);
+    }"
+el q lee y recibe los dos tienen que tener struct, key_t, msgrcv
+poner misma clave en dos procesos para comunicarlos
+
+importante para examen: borrar fifos y colas de mensajes cada vez que ejecute. errores de llamada al sistema poner todos siempre porque ayuda y va a sumar puntos en el examen
+
+SABER MUY BIEN PARA EXAMEN COMO CREAR ESTRUCTURA BASICA: 
+
+"#include <stdio.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+
+int main()
+{
+    printf("Soy el proceso A con pid %d\n", getpid());
+
+    int vpidb = fork();
+    if (vpidb == 0)
+    {
+
+        execl("B", "B", NULL);
+        perror("Error al crear B");
+        exit(-1);
+    }
+    else if (vpidb == -1)
+        perror("Error del fork");
+
+    int vpidc = fork();
+    if (vpidc == 0)
+    {
+
+        execl("C", "C", NULL);
+        perror("Error al crear C");
+        exit(-1);
+    }
+    else if (vpidc == -1)
+        perror("Error del fork");
+
+    printf("a: hijos creados\n");
+
+    wait(NULL);
+    wait(NULL);
+    printf("a: fin de A\n");
+    return 0;
+}" "#include <stdio.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+
+int main(){
+    printf("Soy el proceso B con pid %d\n", getpid());
+
+    sleep(2);
+
+    printf("Fin del proceso B \n");
+
+    return 0;
+}" "#include <stdio.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+
+int main(){
+    printf("Soy el proceso C con pid %d\n", getpid());
+
+    sleep(2);
+
+    printf("Fin del proceso C\n");
+
+    return 0;
+}" "all: A B C
+A: A.c
+	cc A.c -o A
+
+B: B.c
+	cc B.c -o B
+C: C.c
+	cc C.c -o C"

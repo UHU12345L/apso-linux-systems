@@ -1,0 +1,196 @@
+laura.mata@polifemo:~$ who:  los que estan conectados
+sistema de permisos: que usuarios pueden hacer qué con qué
+
+letras son permisos ej: -rw-rw-r-- o -rw-r--r-- 1 laura.mata users 8980 feb 17 08:54 examples.desktop
+
+carpetas: propietario (el que crea ej  laura.mata), grupo(todos usuarios del sistema se agrupan, un usuario pertenece al grupo que el propietario o admin del sistema decide, ej users),otros(resto de usuarios del sistema)
+
+puedo: read (r, hago ls -l por ejemplo), write (implica borrar, w), execute (x, cuando hago cd por ejemplo), segun propietario/grupo/otros
+
+propietario: tres primeros caracteres con letra, no -
+grupo: tres siguientes caracteres con letra, no -
+otros: el resto
+
+ej: -rw-rw-r-- propietario puede read y write, grupo puede read y write, otros pueden read y numerito me dice desde cuantos sitios es accesible, cuantos enlaces tiene CREO
+
+modificacion de permisos: chmod 
+	- indica sobre que permisos voy a actuar (u es 				propietario, g es grupo, o es otros)
+	- poner ugo=poner a
+	- +- es añadir o quitar permisos
+	- rwx es que permisos (read, write, execute)
+	
+	ej chmod go-r nuevo : quitar permiso de lectura sobre nuevo a grupo y otros
+	ej2 chmod a+x, g-w, go+r nuevo: quitar a todos ejecucion, quitar a grupo escritura, añadir lectura a grupo y otros sobre nuevo
+	
+buscar archivo: find -type d- nombre
+	- d es directorio
+	
+laura.mata@polifemo:~$ chmod go-rwx .
+
+formato octal:
+rwx rwx rwx, es propietario, grupo, otros, poner 0 en los que no quiero que se tengas, 1 en los que si
+ ej: 110100001-> 641 *, permisos correspondientes a 641 (110100001 como rwx rwx rwx) para todos (*)
+ 
+enlace:
+	- acceso directo: me lleva a otro archivo, enlace simbolico o blando= ln -s es enlace blando
+	ej: ln -s nuevo acceso_directo_nuevo para llegar a nuevo tmb desde el acceso directo que he creado y ambos contienen lo mismo, si modifico uno se modifica el otro. si muevo acceso directo de sitio se rompe porque ha cambiado la ruta y por eso es mejor usar rutas absolutas en el origen para accesos directos
+	
+	- enlace duro con ln directamente, sin -s. Es como si se copiara tal cual, son el mismo archivo, no es un enlace o direccion como el otro. Si cambio uno se modifica el otro (tanto como contenido, tamaño...)
+	
+who,tail,ps, tty, id, kill, top, write, mesg
+head, find, grep, wc, cal, date, df, sort
+
+FIND: 
+find -name "" empieza a buscar desde directorio de trabajo, si hago find / -name "" busca desde raiz todo lo que tenga nombre
+
+find find /-name "a*" empieza a buscar desde raiz todos los archivos cuyo nombre empiece por a 
+
+find ~ buscar a partir de mi carpeta de usuario
+
+-type f -size +2M para buscar los que tengan mas de dos megas
+
+Buscar por fecha: acceso, modificacion, o cambio estado. buscar par acceso: a, por modificacdo: m, por cambio estado: c. time es dias, min es minuto, +-n. 
+ej -type f -size +2M  -atime -2 accedidos menos de dos dias
+- type f -size +2M  -amin -10  accedidos hace menos de 10min
+-type f -size +2M  -cmin -10 cambiado contenido hace menos de 10 min
+
+puedo añadir como quiero ver resultado: -type f -size +2M  -cmin -10 -printf "Encontrado %n,p" por cada cosa que encuentre me pone Encontrado y su numero de enlaces o camino...
+
+buscar por usuario sus ficheros por ejemplo: find / -type f -user diego
+
+grep: buscar cadena en archivo ej: grep pa /home/so/ficheros/cancion buscar cadena pa en fichero cancion
+	- En grep, * no significa "cualquier cosa" como en la shell. En grep * significa "cero o más repeticiones del carácter anterior". El ^ ancla la búsqueda al principio de la línea. 
+	
+wc cuanta cadenas, caracteres y bytes en archivo ej: wc /home/so/ficheros/cancion. mas larga: -L
+
+tty me dice el terminal que estoy usando
+
+cal me da el calendario del mes en curso o cal 1 25 es enero de 2025
+	- fecha actual: date. puedo especificar formato con + "año....."
+
+df es disc free que es disco libre
+
+sort es ordenar un archivo ej sort /home/so/ficheros/soneto lo ordena en orden alfabetico
+
+ps: procesos en ejecucion en esta sesion bash es el que ejecuta la consola
+
+id: saber nombre y mi numero, mi grupo tambien tiene id (id -g)
+head: me da 10 primeras lineas de un archivo, head -n 6 me da las 6 primeras lineas
+tale: head desde atras, las lineas de abajo
+top: es como administrador de tareas, te dije que esta pasando, salgo con q
+
+kill: echar a un proceso o a alguien del sistema. kill con pid, consigo pid con ps. kill -9 pid es lo que mata a ese pid
+ps -u laura.mata me dice todos mis procesos y con mi pid puedo matarlo
+
+write: poner nombre de usuario al que mandar mensaje y el otro puede seguir trabajando
+
+
+EJERCICIO 1
+laura.mata@polifemo:~$ echo “Practica 2: Manejo de Shell – Inicio…”
+
+EJERCICIO 2
+laura.mata@polifemo:~$ cd ~/ModuloI/Practica1/
+
+EJERCICIO 3
+laura.mata@polifemo:~/ModuloI/Practica1$ mkdir ../Practica2
+
+EJERCICIO 4
+laura.mata@polifemo:~/ModuloI/Practica2$ chmod 700 ../Practica2
+
+EJERCICIO 5
+cd /home/laura.mata/ModuloI/Practica2
+joe solucion2
+
+EJERCICIO 6
+laura.mata@polifemo:~$ cd /home/laura.mata/ModuloI/Practica2
+
+EJERCICIO 7
+laura.mata@polifemo:~$ find /var -type d -name "*data*"
+
+EJERCICIO 8
+laura.mata@polifemo:~$ find /etc -type f -mtime -100
+
+EJERCICIO 9
+laura.mata@polifemo:~$ cp /etc/passwd /etc/group /home/laura.mata/ModuloI/Practica2
+
+EJERCICIO 10
+laura.mata@polifemo:~$ grep laura.mata /home/laura.mata/ModuloI/Practica2/passwd
+laura.mata:x:1109:100:Laura Mata Muffak:/home/laura.mata:/bin/bash
+laura.mata@polifemo:~$ grep laura.mata /home/laura.mata/ModuloI/Practica2/group
+
+EJERCICIO 11
+NO: laura.mata@polifemo:~$ wc /home/laura.mata/ModuloI/Practica2/group
+  73   73 1104 /home/laura.mata/ModuloI/Practica2/group
+
+SI(solo numero caracteres):laura.mata@polifemo:~$ wc -c /home/laura.mata/ModuloI/Practica2/group
+1104 /home/laura.mata/ModuloI/Practica2/group
+
+EJERCICIO 12
+laura.mata@polifemo:~$ wc -L /home/laura.mata/ModuloI/Practica2/passwd
+120 /home/laura.mata/ModuloI/Practica2/passwd
+
+EJERCICIO 13
+laura.mata@polifemo:~$ sort -r /home/laura.mata/ModuloI/Practica2/group
+
+EJERCICIO 14
+laura.mata@polifemo:~$ head -3 /home/laura.mata/ModuloI/Practica2/passwd
+
+EJERCICIO 15
+laura.mata@polifemo:~$ tail -3 /home/laura.mata/ModuloI/Practica2/passwd
+
+EJERCICIO 16
+laura.mata@polifemo:~$ find /home/laura.mata/ModuloI/Practica1 -type f -name "fichcancion"
+/home/laura.mata/ModuloI/Practica1/Datos/fichcancion
+laura.mata@polifemo:~$ ln -s /home/laura.mata/ModuloI/Practica1/Datos/fichcancion versos
+
+EJERCICIO 17
+laura.mata@polifemo:~$ grep '^Cobi' versos
+
+EJERCICIO 18
+laura.mata@polifemo:~$ who -H
+
+EJERCICIO 19
+laura.mata@polifemo:~$ id -g
+
+EJERCICIO 20
+laura.mata@polifemo:~$ cal 1 2022
+
+EJERCICIO 21
+laura.mata@polifemo:~$ date +"Año: %Y, Mes: %m, Dia: %d"
+
+EJERCICIO 22
+laura.mata@polifemo:~$ tty
+
+EJERCICIO 23
+laura.mata@polifemo:~$ top
+
+EJERCICIO 24
+Creo una pestaña y hago ssh
+
+EJERCICIO 25
+laura.mata@polifemo:~$ ps -u laura.mata (top es 61518)
+laura.mata@polifemo:~$ kill -9 61518
+
+EJERCICIO 26
+laura.mata@polifemo:~$ who
+laura.mata pts/0        2026-03-03 07:46 (150.214.167.251)
+paula.carrionhernandez pts/1        2026-03-02 23:21 (172.17.116.38)
+laura.mata pts/2        2026-03-03 07:49 (150.214.167.251)
+laura.mata pts/3        2026-03-03 08:33 (150.214.167.251)
+laura.mata@polifemo:~$ write laura.mata pts/2
+Práctica 2 a punto de finalizar por laura.mata
+(corto con ctrl+d)
+
+EJERCICIO 27
+saber estado: laura.mata@polifemo:~$ mesg
+is y
+habilitar: laura.mata@polifemo:~$ mesg y
+deshabilitar: laura.mata@polifemo:~$ mesg n
+
+EJERCICIO 28
+laura.mata@polifemo:~$ echo "Practica 2: Manejo Shell...Finalizada"
+
+EJERCICIO 29
+laura.mata@polifemo:~$ exit
+
+guardar y cerrar joe: Ctrl+K (mantenido), Suelta todo, X sola

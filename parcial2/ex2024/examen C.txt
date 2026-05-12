@@ -1,0 +1,13 @@
+examen: 4 proyectos
+
+carpeta laura.mata
+	- p1 (1.5 puntos): creacion de procesos y wait, exit
+	- p2 (3 puntos): comunicacion (al menos dos estructuras fifo o pipe o cola)
+	- p3 (2 puntos): sincronizacion mediante señales
+	- p4 (2 puntos): todo el conjunto funcionando (por ejemplo bucles o otra logica)
+	- control de errores (1 punto)
+
+se tienen que hacer consecutivos, todos necesarios para los siguientes, no puedo seguir con p3 por ejemplo si no tengo p2 y p1 bien.
+el punto que falta es transversal y lo que te puntua es control de errores
+
+mismo contenido que año anterior pero tienes que ir haciendolo en orden y si no consigues en orden no pasas al siguiente

@@ -1,0 +1,66 @@
+EJERCICIO 1
+laura.mata@polifemo:~$ mkdir prac1
+
+EJERCICIO 2
+laura.mata@polifemo:~$ cp /home/so/velez/MI/p1.txt /home/laura.mata/prac1
+
+EJERCICIO 3
+laura.mata@polifemo:~/prac1$ joe /home/laura.mata/prac1/p1.txt
+
+EJERCICIO 4
+laura.mata@polifemo:~$ mkdir /home/laura.mata/prac1/prac11
+laura.mata@polifemo:~$ cd prac1
+laura.mata@polifemo:~/prac1$ cd prac11
+
+EJERCICIO 5
+laura.mata@polifemo:~/prac1/prac11$ mkdir ../prac12 ../prac13 ../prac14 ../prac15
+
+EJERCICIO 6
+laura.mata@polifemo:~/prac1/prac11$ cd /
+laura.mata@polifemo:/$ more home/laura.mata/prac1/p1.txt 
+laura.mata@polifemo:/$ cd home/laura.mata/prac1/prac13
+laura.mata@polifemo:~/prac1/prac13$ more ../p1.txt
+
+EJERCICIO 7
+laura.mata@polifemo:~/prac1/prac13$ joe /home/laura.mata/prac1/prac13/prueba13
+laura.mata@polifemo:~/prac1/prac13$ joe ../prac12/prueba12
+
+EJERCICIO 8
+laura.mata@polifemo:~/prac1/prac13$ joe ../prac11/ejemplo01
+
+EJERCICIO 9
+laura.mata@polifemo:~/prac1/prac13$ cp prueba13 ../prac12/prueba12 ../prac11
+
+EJERCICIO 10
+laura.mata@polifemo:~/prac1/prac13$ cp ../prac12/prueba12 ../prac14/prueba14
+
+EJERCICIO 11
+laura.mata@polifemo:~/prac1/prac13$ mkdir ../prac12/temp1 ../prac12/temp2
+
+EJERCICIO 12
+laura.mata@polifemo:~/prac1/prac13$ cd ..
+laura.mata@polifemo:~/prac1$ mv prac13/prueba13 prac12/temp1
+laura.mata@polifemo:~/prac1$ cp prac12/prueba12 prac14/prueba14 prac12/temp1
+
+EJERCICIO 13
+laura.mata@polifemo:~/prac1$ cp prac12/temp1/p*1[1-5] prac12/temp2
+
+EJERCICIO 14
+laura.mata@polifemo:~/prac1$ rm /home/laura.mata/prac1/prac12/temp1/*[0-9]?
+
+EJERCICIO 15
+laura.mata@polifemo:~/prac1$ rmdir /home/laura.mata/prac1/prac12/temp1
+laura.mata@polifemo:~/prac1$ rm -r prac12/temp2
+
+EJERCICIO 16
+laura.mata@polifemo:~/prac1$ cd
+laura.mata@polifemo:~$ pwd
+/home/laura.mata
+
+EJERCICIO 17
+Tecleamos ^kD
+File /home/laura.mata/prac1/solp1.txt saved
+
+EJERCICIO 18
+laura.mata@polifemo:~$ chmod 700 prac1/solp1.txt
+

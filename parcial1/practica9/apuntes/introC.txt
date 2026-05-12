@@ -1,0 +1,37 @@
+CLASE 0 C
+
+llamadas al sistema
+no propias de lenguaje sino de sistema operativo
+ej: printf es una funcion de lisbreria
+write es una funcion que proporciona linux, en otro sistema operativo no funciona porque no es del lenguaje
+ayuda para C en terminal está en man 3 o 2....
+
+creación de procesos y señales, como es la comunicación entre ellos
+
+necesitamos: vs y la utilidad:
+sudo apt install gcc y make
+
+en terminal seria joe hola.c para crear
+cabecera entrada/salida: #include <stdio.h>
+funcion principal: int main(){
+	printf("Hola mundo");
+}
+cada vez que modifique tengo que guardar lo que estoy editando, cerrar editor, compilarlo, generar un ejecutable (cc archivo_compilar) ej: cc hola.c y genera a.out en la carpeta donde esté el codigo. cc hola.c - o hola para que que no se llame a sino hola
+
+problema del printf es que no escribe nada hasta que no encuentra salto de linea. cada vez que escriba una linea poner \n
+ej:
+int main(){
+	printf("Hola mundo\n");
+	sleep(2);
+	printf("Adios mundo\n");
+}
+
+me declaro varibles como en c++: double v=20; 
+algunas hay que lincar con -lm, en linea de compilacion ej cc hola.c - o hola -lm y luego ./hola
+
+automatizar: 
+
+
+makefile para compilar solo lo que necesite, incluye que voy a compilar. all: los ejecutables que quiero generar en mi aplicacion (hola). para cada ejecutable: ejecutable: linea_de_dependencia (que tiene que cambiar para qu yo tenga que compilar ese ejecutable), si cambia algo de lo de despues de : tengo que compilar ejecutable. enter+tabluador+linea de compilacion que uso (ej: cc hola.c - o hola -lm)
+
+

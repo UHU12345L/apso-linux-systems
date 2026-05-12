@@ -1,0 +1,275 @@
+administrador de linux: root, puedo establacer password de root, no es seguro. por eso uso sudo para derechos de administrador y me da un tiempo para seguir haciendo ordenes sudo sin pedir contraseña
+
+instalar software:
+- paquetes devian vienen con extension .deb
+- paquetes snap: software que se instala desde aqui es autocontenido (puedo tener la misma libreria en varios paquetes, ocupa mas), para entorno grafico y consola
+- flatpak: como snap pero entornos de ejecucion propios, no viene instalado en ubuntu, hay que instalarlo (MIRAR PASOS DE LA PRACTICA)
+	NO HACER (puede dar fallo) sudo apt install flatpak
+	sudo flatpak uninstall
+
+SYSTEMCTL RESTART FLATPAK....
+con faltpak install tengo que usar el io. de lo que quiero instalar
+
+NO INSTALAR PAQUETERIA A MANO
+
+saber espacio diponible: df -h
+
+descargar pqquete: wget url_quiero
+
+empaquetado: meter en un archivo varios archivos (.tar)
+compresion: hacer que el empaquetado sea mas pequeño (.gz)
+descomprimir: tar y ver sus opciones
+crear archivo con otros: tar cvfz * donde_ir
+paqueteria:
+instalo con centro de aplicaciones
+
+APT
+orden para instalar o desinstalar paquetes
+instalar: sudo apt install
+desinstalar: sudo apt remove
+
+supervaca: ej apt moo
+
+solo instala paquetes que esten en antememoria. ej: sudo apt install joe
+sudo apt upgrade o update para tener la ultima version o actualizar
+
+
+fuentes activas para instalacion de software:
+
+en etc estan todos los archivos de configuracion
+ hacer cd /etc/apt ls -l y modificar sources.list tiene los repositorios de los que buscar info o no:
+ total 36
+drwxr-xr-x 2 root root 4096 mar 18 19:33 apt.conf.d
+drwxr-xr-x 2 root root 4096 mar 31  2024 auth.conf.d
+drwxr-xr-x 2 root root 4096 mar 31  2024 keyrings
+drwxr-xr-x 2 root root 4096 feb 10 01:33 preferences.d
+drwxr-xr-x 2 root root 4096 feb 10 02:10 preferences.d.save
+-rw-r--r-- 1 root root   70 mar 18 19:40 sources.list
+drwxr-xr-x 2 root root 4096 mar 18 19:40 sources.list.d
+-rw-r--r-- 1 root root   70 mar 18 19:40 sources.list.save
+drwxr-xr-x 2 root root 4096 feb 10 01:20 trusted.gpg.d
+
+- en sources.list: ver si tengo main o restricted por ejemplo mirando ubuntu mirando la primera linea deb que ponga archive. asi veo que repositorios estan activos
+
+- si tengo multiverse activo puedo instalar devede, sino no
+
+entorno grafico y texto son los mismo y uno afecta al otro
+
+APTITUDE
+- me sale una especie de entorno grafico en entorno texto, puedo moverme en el menu
+- buscar e instalar aplicacion y sus dependencias: sudo aptitude install plank
+
+PPA
+- Añadir ppa de launchpad: buscarlo en google, copiar el enlace de "adding this ppa to your system" QUE PONE WGET, y pego la orden y despues tengo que hacer sudo apt update
+
+desempaquetar: dpkg
+
+TAREAS PERIODICAS
+demonio: proceso siempre activo
+cron: ejecuta tareas en funcion de lo que hay en 
+cron.hourly/ cron.monthly/ cron.weekly cron.d/  cron.yearly/ cron.daily/    cuando lo indique crontab     (cat /etc/crontab)  
+
+at:
+metiendome en el cron de caulquier tiempo y haciendo at hora_que_sea puedo programar una tarea a esa hora
+	- ej: at now +2 min (meto cosas) y salgo y se ejecuta dentro de dos min desde cuando ejecuté
+	
+atq: saber que tareas tengo programadas
+
+atrm 1 eliminaria la tarea futura 1
+
+LOS 16 PRIMEROS NO ENTRAN EN EL EXAMEN
+EJERCICIO 1
+hecho
+
+EJERCICIO 2
+hecho
+
+EJERCICIO 3
+software y actualizaciones en aplicaciones
+hecho
+y actualizada antememoria de software
+
+EJERCICIO 4
+con multiverse 
+
+EJERCICIO 5
+
+EJERCICIO 6
+
+EJERCICIO 7
+
+EJERCICIO 8
+
+EJERCICIO 9
+
+EJERCICIO 10
+
+EJERCICIO 11
+
+EJERCICIO 12
+
+EJERCICIO 13
+
+EJERCICIO 14
+
+EJERCICIO 15
+
+EJERCICIO 16
+
+EJERCICIO 17
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo apt install joe
+
+EJERCICIO 18
+laura@laura-IdeaPad-Slim-3-15IRH8:/$ sudo find / -name "sources.list"
+
+ have moved to /etc/apt/sources.list.d/ubuntu.sources
+
+Types: deb
+URIs: http://es.archive.ubuntu.com/ubuntu/
+Suites: noble noble-updates noble-backports
+Components: main restricted universe
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+Types: deb
+URIs: http://security.ubuntu.com/ubuntu/
+Suites: noble-security
+Components: main restricted universe
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+EJERCICIO 19
+laura@laura-IdeaPad-Slim-3-15IRH8:/$ sudo apt update
+
+EJERCICIO 20
+laura@laura-IdeaPad-Slim-3-15IRH8:/$ sudo apt-cache search devede
+
+EJERCICIO 21
+laura@laura-IdeaPad-Slim-3-15IRH8:/$ sudo apt-get install aptitude
+
+EJERCICIO 22
+laura@laura-IdeaPad-Slim-3-15IRH8:/$ sudo add-apt-repository ppa:docky-core/stable
+
+EJERCICIO 23
+laura@laura-IdeaPad-Slim-3-15IRH8:/$ sudo apt update
+
+EJERCICIO 24
+laura@laura-IdeaPad-Slim-3-15IRH8:/$ sudo aptitude install plank
+
+EJERCICIO 25
+laura@laura-IdeaPad-Slim-3-15IRH8:/$ sudo apt autoremove
+
+EJERCICIO 26
+laura@laura-IdeaPad-Slim-3-15IRH8:/$ sudo apt download libncurses-dev
+
+EJERCICIO 27
+laura@laura-IdeaPad-Slim-3-15IRH8:/$ sudo dpkg -i libncurses-dev_6.4+20240113-1ubuntu2_amd64.deb
+
+EJERCICIO 28
+laura@laura-IdeaPad-Slim-3-15IRH8:/$ cd ~
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ wget http://ardownload.adobe.com/pub/adobe/reader/unix/8.x/8.1.7/esp/AdobeReader_esp-8.1.7-1.i486.tar.gz
+
+EJERCICIO 29
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ tar xvfz AdobeReader_esp-8.1.7-1.i486.tar.gz 
+laura@laura-IdeaPad-Slim-3-15IRH8:~/AdobeReader$ sudo ./INSTALL
+
+EJERCICIO 30
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ snap list
+
+EJERCICIO 31
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ snap find notepad-plus-plus
+Nombre                   Versión  Editor  Notas  Resumen
+notepad-plus-plus        8.7.4    mmtrt   -      notepad-plus-plus is a free source code editor.
+notepad-plus-plusminple  7.6      minple  -      notepad-plus-plus is a free source code editor.
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ snap search notepad-plus-plus
+Nombre                   Versión  Editor  Notas  Resumen
+notepad-plus-plus        8.7.4    mmtrt   -      notepad-plus-plus is a free source code editor.
+notepad-plus-plusminple  7.6      minple  -      notepad-plus-plus is a free source code editor.
+
+EJERCICIO 32
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo snap install notepad-plus-plus
+
+EJERCICIO 33
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ snap list
+
+EJERCICIO 34
+comprobado
+
+EJERCICIO 35
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ man snap
+
+EJERCICIO 36
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo snap install obs-studio
+
+sudo snap remove obs-studio
+
+EJERCICIO 37
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo apt install flatpak
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ flatpak list
+
+EJERCICIO 38
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ flatpak search text
+
+EJERCICIO 39
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo flatpak install org.gnome.TextEditor
+
+EJERCICIO 40
+NO QUIERO
+
+EJERCICIO 41
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ joe repetidor
+#!/bin/bash
+
+echo "Ejecutado con cron a las $(date) >> /home/laura/cadahora
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ chmod a+x repetidor
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo cp repetidor /etc/cron.hourly
+
+EJERCICIO 42
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo apt install at
+
+EJERCICIO 43
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ echo $Date
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ echo $DATE
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ date
+dom 22 mar 2026 17:03:18 CET
+
+EJERCICIO 44
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ date
+dom 22 mar 2026 17:05:07 CET
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ at 17:09
+warning: commands will be executed using /bin/sh
+at Sun Mar 22 17:09:00 2026
+at> echo "linea generada por la orden at a las $(date)" >> /home/laura/cadahora<EOT>
+job 1 at Sun Mar 22 17:09:00 2026
+
+EJERCICIO 45
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cp /etc/cron.hourly/repetidor /home/laura/programado
+
+EJERCICIO 46
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ at -f programado now + 1 min
+
+EJERCICIO 47
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ atq
+
+EJERCICIO 48
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ at 17:11
+warning: commands will be executed using /bin/sh
+at Sun Mar 22 17:11:00 2026
+at> programado
+at> <EOT>
+job 2 at Sun Mar 22 17:11:00 2026
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ atrm 2
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ at -f programado now + 1 min
+warning: commands will be executed using /bin/sh
+job 3 at Sun Mar 22 17:12:00 2026
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ atq
+3	Sun Mar 22 17:12:00 2026 a laura
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ atrm 3
+Cannot find jobid 3
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ atq
+(ya no sale nada)
+EJERCICIO 49
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo shutdown -h +3 "guardad y salid que esto se va a apagar"
+

@@ -1,0 +1,55 @@
+EJERCICIO 1
+laura.mata@polifemo:~$ mkdir -p prac3/prac31/tmp1 prac3/prac32/tmp2 prac3/prac33/tmp3
+
+EJERCICIO 2
+laura.mata@polifemo:~$ chmod 700 prac3/prac31 prac3/prac32 prac3/prac33
+
+EJERCICIO 3
+laura.mata@polifemo:~$ ls -la
+
+EJERCICIO 4
+laura.mata@polifemo:~$ find ~ -type d -name "*[m0-9]*" | wc -l
+
+EJERCICIO 5
+laura.mata@polifemo:~$ find /bin -type f -name "[aeiouAEIOU]*" -mtime +1 > /home/laura.mata/prac3/prac31/tmp1/comandos 2>/dev/null
+
+EJERCICIO 6
+laura.mata@polifemo:~$ find / -name "[aeiouAEIOU0-9][!0-9]??.[cp]" 2>/dev/null | more
+
+EJERCICIO 7
+laura.mata@polifemo:~$ cp $(find ~ -type f -name "sol*p*") prac3/prac32/tmp2
+
+EJERCICIO 8
+laura.mata@polifemo:~$ cd prac3/prac33
+laura.mata@polifemo:~/prac3/prac33$ mv $(find ~ -type f -name "*~") tmp3
+mv: will not overwrite just-created 'tmp3/fichcancion~' with '/home/laura.mata/ModuloI/Practica1/Datos/fichcancion~'
+
+laura.mata@polifemo:~/prac3/prac33$ rm tmp3/*~
+
+EJERCICIO 9
+laura.mata@polifemo:~/prac3/prac33$ cd ..
+laura.mata@polifemo:~/prac3$ cal 03 2025 > prac32/2_cuatrimestre
+laura.mata@polifemo:~/prac3$ cal 04 2025 >> prac32/2_cuatrimestre
+laura.mata@polifemo:~/prac3$ cal 05 2025 >> prac32/2_cuatrimestre
+laura.mata@polifemo:~/prac3$ cal 06 2025 >> prac32/2_cuatrimestre
+
+EJERCICIO 10
+laura.mata@polifemo:~/prac3$ sort -r > prac32/cuidades
+cordoba
+sevilla
+huelva
+almeria
+cadiz
+malaga
+jaen
+granada
+salir con ctrl+d
+
+EJERCICIO 11
+laura.mata@polifemo:~/prac3$ find /home -maxdepth 1 -type d -printf "%f\n" |sort > prac32/usuarios
+
+EJERCICIO 12
+laura.mata@polifemo:~/prac3$ id -un > prac32/personal
+laura.mata@polifemo:~/prac3$ id -u >> prac32/personal
+laura.mata@polifemo:~/prac3$ id -gn >> prac32/personal
+laura.mata@polifemo:~/prac3$ id -g >> prac32/personal

@@ -1,0 +1,593 @@
+EJERCICIOS
+1
+laura.mata@polifemo:~$ mkdir -p ~/ejercicio/parte1/tmp ~/ejercicio/parte2
+
+2
+laura.mata@polifemo:~$ ls -la
+
+3
+laura.mata@polifemo:~$ cp /etc/passwd .
+
+4
+laura.mata@polifemo:~$ more -5 /etc/passwd
+
+laura.mata@polifemo:~$ head -5 /etc/passwd
+
+5
+chmod a+x ~/prac6/fuentes/tmp2/p6/script.sh
+
+6
+laura.mata@polifemo:~$ chmod go-rwx ejercicio/parte1/
+laura.mata@polifemo:~$ chmod go-rwx ejercicio/parte1/tmp
+
+7
+laura.mata@polifemo:~$ ln /etc/passwd enlace_passwd
+laura.mata@polifemo:~$ ln -s /etc/passwd enlace_soft
+
+8
+laura.mata@polifemo:~$ cd ejercicio/parte2
+laura.mata@polifemo:~/ejercicio/parte2$ mv ../../etc/passwd ../parte1/tmp
+
+9
+laura.mata@polifemo:~$ chmod u-rw,u+x,g-wx,g+r,o-rw,o+x ejercicio
+laura.mata@polifemo:~$ chmod 641 ejercicio
+
+10
+laura.mata@polifemo:~$ find ~ -type f -name *.txt
+
+11
+laura.mata@polifemo:~$ find ~ -type d | wc -l
+
+12
+laura.mata@polifemo:~$ find /bin -type f -name "[AEIOUaeiou]*" 2>/dev/null
+
+13
+laura.mata@polifemo:~$ find ~ -type f -mtime -2 -printf -name
+MAL, ERA 
+laura.mata@polifemo:~$ find ~ -type f -mtime -2 -printf '%f\n'
+PERO NO ME ACORDABA DE '%f\n'
+
+14
+laura.mata@polifemo:~$ find /home -maxdepth 1 -type d -printf '%f\n' | sort
+
+15
+laura.mata@polifemo:~$ find ~ -type d -name '*m*' -name '*[0123456789]*' | wc -l
+
+16
+laura.mata@polifemo:~$ find / -type f -name '[aeiouAEIOU0123456789][!0123456789]??.[cp]' 2>/dev/null | more
+
+17
+laura.mata@polifemo:~$ find /etc ! -type d -newer /etc/passwd -printf '%f\n' 2>/dev/null > ~/lista_nuevos.txt
+
+18
+laura.mata@polifemo:~$ who > ~/usuarios_conectados.txt
+
+19
+laura.mata@polifemo:~$ date >> ~/usuarios_conectados.txt
+
+20
+laura.mata@polifemo:~$ who | wc -l
+
+21
+laura.mata@polifemo:~$ who | sort -r > ~/usuarios_ordenados.txt
+
+22
+laura.mata@polifemo:~$ find /var -type f -name 'cr*' &> ~/resultado_cr.txt
+
+23
+laura.mata@polifemo:~$ cp $(find ~ -type f -name '*.sh') ejercicio/parte2
+
+laura.mata@polifemo:~$ cp $(find ~ -type f -name '*.sh') ~/ejercicio/parte2/
+
+24
+laura.mata@polifemo:~$ more $(find ~ -type f -name '[fs]*')
+
+25
+laura.mata@polifemo:~$ cal ene 2026 > ~/calendario_semestre
+laura.mata@polifemo:~$ cal feb 2026 >> ~/calendario_semestre
+laura.mata@polifemo:~$ cal mar 2026 >> ~/calendario_semestre
+laura.mata@polifemo:~$ cal abr 2026 >> ~/calendario_semestre
+
+26
+laura.mata@polifemo:~$ MISSCRIPTS=~/ejercicio/parte1
+laura.mata@polifemo:~$ echo $MISSCRIPTS
+
+27
+laura.mata@polifemo:~$ set | more
+
+28
+laura.mata@polifemo:~$ alias procesos='ps -u laura.mata'
+
+29
+laura.mata@polifemo:~$ alias hoy='date +"Hoy es %A %d de %B de %Y"'
+
+30
+laura.mata@polifemo:~$ joe ~/.profile
+alias ocultos='ls -la | grep ^\.'
+laura.mata@polifemo:~$ . ~/.profile
+
+31
+laura.mata@polifemo:~$ joe ~/.profile
+echo "$(whoami), bienvenida!"
+alias listaf='ls $HOME -laR'
+PATH=$PATH:~/ejercicio/parte1
+laura.mata@polifemo:~$ . ~/.profile
+
+32
+laura.mata@polifemo:~$ joe saluda.sh
+#!/bin/bash
+date +"%H:%M:%S"
+echo "Hola mundo"
+ps -u laura.mata
+
+laura.mata@polifemo:~$ chmod a+x saluda.sh
+laura.mata@polifemo:~$ ./saluda.sh
+
+33
+laura.mata@polifemo:~$ joe info.sh
+#!/bin/bash
+id -un
+id -gn
+tty
+date
+laura.mata@polifemo:~$ chmod a+x info.sh
+laura.mata@polifemo:~$ ./info.sh
+
+34
+man bash
+laura.mata@polifemo:~$ joe mis_params.sh
+
+#!/bin/bash
+echo $0
+echo $#
+echo $1
+echo $2
+laura.mata@polifemo:~$ chmod a+x mis_params.sh
+
+35
+laura.mata@polifemo:~$ joe pide_edad.sh
+#!/bin/bash
+echo "Introduce tu edad"
+read EDAD
+echo "Tu edad es " $EDAD
+laura.mata@polifemo:~$ chmod a+x pide_edad.sh
+laura.mata@polifemo:~$ ./pide_edad.sh
+
+36
+laura.mata@polifemo:~$ joe copia_txt.sh
+#!/bin/bash
+cp $(find ~ -type f -name "*.txt") $1
+laura.mata@polifemo:~$ chmod a+x copia_txt.sh
+
+37
+laura.mata@polifemo:~$ joe padre_hijo.sh
+#!/bin/bash
+export V1=42
+echo "padre primero: $V1"
+~/hijo.sh
+echo "padre despues: $V1"
+laura.mata@polifemo:~$ chmod a+x padre_hijo.sh
+laura.mata@polifemo:~$ joe hijo.sh
+#!/bin/bash
+
+echo "Hijo recibe: $V1"
+V1=99
+echo "Cambio: $V1"
+laura.mata@polifemo:~$ chmod a+x hijo.sh
+
+38
+laura.mata@polifemo:~$ joe tipos.sh
+#!/bin/bash
+if [ -f $1 ]
+then
+        echo "es un fichero"
+elif [ -d $1 ]
+then
+        echo "es un directorio"
+else
+        echo "ni fichero ni directorio"
+fi
+laura.mata@polifemo:~$ chmod a+x tipos.sh
+
+39
+laura.mata@polifemo:~$ joe numeritos.sh
+#!/bin/bash
+
+for i in 1 2 3 4 5 6 7 8 9 10
+do
+        echo $i
+done
+laura.mata@polifemo:~$ chmod a+x numeritos.sh
+
+40
+laura.mata@polifemo:~$ joe ej40.sh
+#!/bin/bash
+
+if [ ! -d $1 ]
+then
+        echo "error"
+        exit 1
+fi
+
+ls -la $1
+
+41
+laura.mata@polifemo:~$ joe ej41.sh
+#!/bin/bash
+until false
+do
+
+        echo "introduce palabra:"
+        read PAL 
+
+        case $PAL in
+        ".") break ;;
+        "[0123456789]*") echo $PAL >> numeros.txt ;;
+        "[aeiou]*") echo $PAL >> vocales.txt ;;
+        *) echo $PAL >> otros.txt ::
+
+esac
+done
+laura.mata@polifemo:~$ chmod a+x ej41.sh
+
+42
+laura.mata@polifemo:~$ joe cuenta_ficheros.sh
+#!/bin/bash
+if [ $# -ne 2 ]
+then
+        echo "error, debe introducir dos parametros"
+        exit 1
+fi
+if [ ! -d $1 ]
+then
+        echo "Error, el primero debe ser un directorio"
+        exit 1
+fi
+grep -rl $2 $1 | wc -l
+laura.mata@polifemo:~$ chmod a+x cuenta_ficheros.sh
+
+43
+laura.mata@polifemo:~$ joe nprimeros.sh
+#!/bin/bash
+
+if [ ! -d $1 ]
+then
+        echo "error el primer parametro no directorio"
+        exit 1
+fi
+
+i=1
+
+for f in $(ls $1)
+        do
+                if [ $i -gt $2 ]
+                then
+                        break
+                fi
+                echo "El fichero $i es $f"
+                i=$((i+1))
+
+        done
+laura.mata@polifemo:~$ chmod a+x nprimeros.sh
+
+44
+laura.mata@polifemo:~$ joe directorios_anidados.sh
+#!/bin/bash
+
+echo "introduce numero"
+read N
+
+RUTA=$1
+
+i=1
+while [ $i -le $N ]
+do
+        mkdir -p $RUTA
+        RUTA=$RUTA/$1
+        i=$((i+1))
+done
+laura.mata@polifemo:~$ chmod a+x directorios_anidados.sh
+
+45
+laura.mata@polifemo:~$ joe bucles.sh
+#!/bin/bash
+case $1 in
+        for)
+                for i in 1 2 3 4 5 6 7 8 9 10
+                do
+                        if [ $i -eq 9 ]
+                        then
+                                break
+                        fi
+                        if [ $i -eq 6 ]
+                        then
+                                continue
+                        fi
+                        echo $i
+                done ;;
+        while)
+                i=1
+                while [ $i -le 10 ]
+                do
+                        if [ $i -eq 9 ]
+                        then
+                                break
+                        fi
+                        if [ $i -eq 6 ]
+                        then
+                                i=$((i+1))
+                                continue
+                        fi
+                        echo $i
+                        i=$((i+1))
+                done ;;
+        until)
+                i=1
+                until [ $i -gt 10 ]
+                do
+                        if [ $i -eq 9 ]
+                        then
+                                break
+                        fi
+                        if [ $i -eq 6 ]
+                        then
+                                i=$((i+1))
+                                continue
+                        fi
+                        echo $i
+                        i=$((i+1))
+                done ;;
+esac
+laura.mata@polifemo:~$ chmod a+x bucles.sh
+
+46
+laura.mata@polifemo:~$ joe busca_mod.sh
+#!/bin/bash
+echo $(find $1 ! -type d -mtime -$2)
+laura.mata@polifemo:~$ chmod a+x busca_mod.sh
+
+47
+laura.mata@polifemo:~$ joe fnuevos.sh
+#!/bin/bash
+find $2 -newer $1 | wc -l
+laura.mata@polifemo:~$ chmod a+x fnuevos.sh
+
+48
+laura.mata@polifemo:~$ joe muestra_tam.sh
+#!/bin/bash
+if [ $# -ne 2 ]
+then
+        echo "necesito 2 parametros"
+        exit 1
+fi
+if [ ! -d $1 ]
+then
+        echo "1 no directorio"
+        exit 1
+fi
+
+for f in $(find $1 -name "$2")
+do
+        ls -s $f
+done  
+laura.mata@polifemo:~$ chmod a+x muestra_tam.sh
+
+49
+laura.mata@polifemo:~$ joe reubica.sh
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ snap list
+#!/bin/bash
+
+if [ $# -ne 2 ]
+then
+        exit 11
+fi
+
+if [ ! -d $1 ] || [ ! -d $2 ]
+then
+        exit 21
+fi
+
+echo "Escribe un caracter: "
+read C
+contador=0
+
+for f in (find $1 -type f -name "$C*")
+do
+        tail -3 $f
+        echo "Mover a $2?"
+        read RESP
+
+        case $RESP in 
+                s) mv $f $2 ; contador=$((contador+1)) ;;
+        esac
+done
+
+echo "Movidos: $contador "
+laura.mata@polifemo:~$ chmod a+x reubica.sh
+
+50
+laura.mata@polifemo:~$ joe selector.sh
+#!/bin/bash
+for param in $*
+do
+        if [ -f ~/$param ] || [ -L ~/$param ]
+        then
+                case $param in
+                ??????*) cp ~/$param ~/largos ;;
+                *) cp ~/$param ~/cortos ;;
+                esac
+        fi
+done
+laura.mata@polifemo:~$ chmod a+x selector.sh
+
+51
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo apt update
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo apt-cache search tree
+
+52
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ snap list
+
+53
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo apt download curl
+
+54
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ joe repetidor.sh
+#!/bin/bash
+echo "ejecutado a las $(date)"  >>~/log.txt
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ chmod a+x repetidor.sh
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo cp repetidor.sh /etc/cron.hourly/repetidor
+
+55
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ at now + 10 min 
+warning: commands will be executed using /bin/sh
+at Sat Apr  4 12:38:00 2026
+at> echo "recordatorio 10 min" >>~/recordatorio.txt<EOT>
+job 4 at Sat Apr  4 12:38:00 2026
+
+56
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ atq
+4	Sat Apr  4 12:38:00 2026 a laura
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ atrm 4
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ atq
+
+57
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/passwd | grep laura
+laura:x:1000:1000:Laura:/home/laura:/bin/bash
+
+58
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo addgroup estudiantes
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/group
+
+59
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo adduser alumno1
+alumnonuevo1
+
+60
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo usermod -aG estudiantes alumno1
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo usermod -aG users alumno1
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/group
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/group | grep alumno1
+
+61
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo usermod -m -d /home/alumno1_nuevo alumno1
+
+62
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo chage -l alumno1
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo chage -E 2026-12-31 alumno1
+
+63
+
+--backup  --remove-home
+64
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo deluser --backup --backup-to /home --remove-home alumno1
+
+65
+laura.mata@polifemo:~$ joe analiza.sh
+#!/bin/bash
+if [ $# -eq 0 ]
+then
+        echo "Error no se ha pasado parametro"
+        exit 1
+fi
+
+if [ -f $1 ]
+then
+        more $1
+elif [ -d $1 ]
+then
+        ls -la $1
+elif [ -L $1 ]
+then
+        echo "Enlace a: $(readlink $1)"
+        cat $1
+else
+        echo "error $1"
+fi
+laura.mata@polifemo:~$ chmod a+x analiza.sh
+
+66
+laura.mata@polifemo:~$ joe estadisticas.sh
+#!/bin/bash
+
+if [ ! -d $1 ]
+then
+        echo "No es un directorio"
+        exit 1
+fi
+
+echo "El numero de ficheros es :  $(find $1 -type f | wc -l)"
+echo "El numero de directorios es : $(find $1 -type d | wc -l)"
+echo "El numero de ficheros .txt es : $(find $1 -name "*.txt" | 
+echo "El numero de ficheros modificados en 7 dias es : $(find $1
+
+
+laura.mata@polifemo:~$ chmod a+x estadisticas.sh
+
+67
+laura.mata@polifemo:~$ joe mover_selectivo.sh
+#!/bin/bash
+
+if [ ! $1 -d ] || [ ! $2 -d ]
+then
+        echo "error: no directorios"
+        exit 21
+fi
+
+echo "Introduce una extension sin punto (ej txt)"
+read E
+
+cont=0
+
+for f in $(find $1 -maxdepth 1 -type f -name "*.$E")
+do
+        mv $f $2
+        cont=$((cont+1))
+done
+echo "Movidos: $cont"
+laura.mata@polifemo:~$ chmod a+x mover_selectivo.sh
+
+68
+laura.mata@polifemo:~$ mkdir ~/scripts
+laura.mata@polifemo:~$ cd ~/scripts
+laura.mata@polifemo:~/scripts$ joe informe.sh
+#!/bin/bash
+echo "Usuario: $(id -un)"
+echo "Grupo: $(id -gn)"
+echo "Terminal: $(tty)"
+echo "$(date +'Son las %H:%M del dia %d/%m/%Y')"
+echo "Procesos activos: $(ps -u $(whoami) | wc -l)"
+echo "Usuarios conectados: $(who | wc -l)"
+laura.mata@polifemo:~/scripts$ chmod a+x informe.sh
+
+69
+laura.mata@polifemo:~$ joe padre.sh
+#!/bin/bash
+export MENSAJE='Hola desde padre'
+echo "PID padre: $$"
+echo "Padre: $MENSAJE"
+~/hijo2.sh
+echo "Padre tras hijo: $MENSAJE"
+laura.mata@polifemo:~$ joe hijo2.sh
+#!/bin/bash
+echo "Hijo recibe: $MENSAJE"
+MENSAJE='Modificado por hijo'
+echo "Hijo cambia a: $MENSAJE"
+laura.mata@polifemo:~$ chmod a+x hijo2.sh
+laura.mata@polifemo:~$ chmod a+x padre.sh
+
+70
+laura.mata@polifemo:~$ joe backup.sh
+#!/bin/bash
+if [ ! -d $1 ]
+then
+        echo "no directorio"
+        exit 1
+fi
+
+FECHA=$(date +%Y%m%d)
+mkdir -p ~/backups
+tar cvfz ~/backups/backup_$FECHA.tar.gz $1
+echo 'Tamaño del backup:'
+ls -lh ~/backups/backup_$FECHA.tar.gz
+laura.mata@polifemo:~$ chmod a+x backup.sh
+

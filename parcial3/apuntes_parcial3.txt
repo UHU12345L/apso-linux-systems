@@ -1,0 +1,75 @@
+PARCIAL 3 APSO
+PROYECTO: REVISIONES
+juntar todo lo de parcial 2 en algo "util"
+examen 1 o 3 de  junio
+Examen 2 partes: 
+	- cambiar mecanismos que hacen que problema se resuelva o que cada funcionalidad funcione (por ejemplo cambiar cola por fifo o añadir señales..)
+	- Hacer alguna funcionalidad nueva (no te dicen como hacerlo, no te dicen si hacerlo con cola,fifo o pipe por ejemplo)
+	
+Nos dan representacion grafica (servidor)
+- Se evalua el diseño
+- Los procesos que hacen cosas: alumnos (los que vienen a revisar todo y los que solo teoria), profesores (los de teoria y los de todo)
+	- 4 procesos distintos
+	- ejecuto muchos alumnos de teoria y practicas pero solo un profesor de cada
+	- profesores deben existir desde el principio
+	- alumnos se van generando
+- proceso principal: lanza profesores y luego alumnos
+- hacer que procesos (alumnos) vayan siendo atendidos en cola uno detras de otro: meter pids a fifo y segun lleguen que manden señal, profesor esta en bucle hasta que se acaben los alunos, profesor señal de que vayan pasando, profesor coge de cola de listas de pids y va cogiendo al primero para que entre a revision (le manda señal), el estudiante es el que decide irse (mandar señal y profesor hace pause?) (profesor puede ir leyendo pid del que entra y del que se va)
+
+DISEÑO COMPLETO:
+- servidor_ncurses
+- revision
+- ateoria
+- profeteoria
+-atodo
+- profetodo
+
+- struct parametros
+- fifoteoria
+- fifotodo
+- CM: struct, tipo_espera
+- CM: struct, tipo_elemento
+
+- 12 fin, 10 ok
+- 14 ateoria atodo
+- 12, 18 pasar
+
+SESION 1:
+- servidor_ncurses
+- revision
+- 12 fin, 10 ok
+- CM: struct, tipo_elemento
+
+- Interactuar con servidor grafico: lanzar servidor_ncurses
+- ncurses oye peticiones de cola de mensajes
+- necesito rellenar todos los datos de tipo_elemento para mandar info, para eso tengo que acceder a la cola y mandar eso
+- puedo lanzar servidor grafico desde terminal, y espera peticiones hasta que le mando la señal 12
+- necesitamos: laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo apt install libncurses libncurses-dev
+
+- en visual abrir servidor_Grafico_solo de escritorio
+- me dice que tengo poco espacio
+- si se rompe servidor grafico se quedan procesos vivos y es dificil que fucione clear: hacer reset
+- servidor grafico siempre limpia la cola antes de empezar
+- me creo funciones para algo que va a hacer lo mismo siempre pero a lo mejor con distintos valores (por ejemplo visualiza) y lo que le paso por parametro lo meto segun lo que necesite (por ejemplo cola, donde, que... que no tiene de antes si no se lo paso por parametro)
+
+SESION 2:
+- todo lo de pintar (visualiza) que hacia antes revision, ahora lo hace cada estudiante porque revision ya no se conecta con cola, ahora tengo que conectar estudiantes (atodo y ateoria)
+- ahora revision lanza estudiantes
+- creo q de sesion 1 teni amal los sleep del bucle en revision para estar pintados y borrarse
+- para atodo copio y pego ateoria y al usar visualiza cambio tipotodo y vaburrido por ir a otro sitio, y despues en revision tengo que lanzar estudiantes de todo tmb
+- tenemos en cuanta que ahora mismo no pasan por el despacho
+- ahora arreglamos el codigo (creaproceso en revision para no repetir codigo y meterle redireccion, tambien creacola en ateoria y atodo, todo lo comun para ambos estudiantes lo muevo a comunestudiantes.c).
+- me creo tmb comun.c para crear colas, para que la revision tmb cree colas en la siguiente sesion
+-CUIDADO CON EL MAKEFILE Y LAS CABECERAS, LOS .C Y LOS .H ("all: servidor_ncurses revision ateoria atodo
+
+servidor_ncurses: servidor_ncurses.c comun.h
+	cc servidor_ncurses.c -o servidor_ncurses -lncursesw
+
+revision: revision.c comun.h
+	cc revision.c -o revision
+
+ateoria: ateoria.c comun.h comunestudiantes.c comunestudiantes.h comun.c
+	cc ateoria.c comunestudiantes.c comun.c -o ateoria
+
+atodo: atodo.c comun.h comunestudiantes.c comunestudiantes.h comun.c
+	cc atodo.c comunestudiantes.c comun.c -o atodo")

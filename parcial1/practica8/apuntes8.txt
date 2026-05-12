@@ -1,0 +1,660 @@
+USUARIOS DE GRUPO
+man 1 intro me dice lo que tiene el primer capitulo del  man 5 instruccion me busca esa instrucción en el capitulo 5
+
+Numeros de identificar
+Todos los usuarios tienen 2 numeros identificativos. numero del grupo de usuario, user puede estar en mucho sgrupos pero tienen uno principal
+
+convertir un usuario en otro: su. ej: suplantar a usuario root es su root
+
+usuarios especiales: para ciertas tareas, no se loggean. para demonios (procesos que se ejecutan en segundo plano). su uid va entre 0-100, a partir de ahi el resto de usuarios del sistema que suelen tener uid por encima del 1000
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ su root
+Contraseña: 
+su: Fallo de autenticación
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ su root
+Contraseña: 
+su: Fallo de autenticación
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo root
+[sudo] contraseña para laura: 
+sudo: root: orden no encontrada
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo su root
+root@laura-IdeaPad-Slim-3-15IRH8:/home/laura#
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo su
+root@laura-IdeaPad-Slim-3-15IRH8:/home/laura# 
+
+grupo sudo sirve para saber que usuarios pueden hacer sudo (es decir que puedan ser administradores)
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo cat /etc/gshadow
+esta el nombre, admin, miembros, contraseñas del grupo
+donde estan definidos los usuarios del sistema
+
+añadir nuevo usuario
+adduser
+añadir nuevo grupo
+addgroup
+
+sudo joe /etc/adduser.conf
+DSHELL
+GROUPHOMES
+LETTERHOMES
+USERGROUPS si digo que no, todos los usuarios se asignaaran al usuario que este en USERS_GID, y asi meto varios usuarios al mismo grupo
+USERS_GID
+
+sudo adduser us sudo
+
+modificar info usuario: usermod
+
+eliminar usuario: deluser, deluser--backup --backup-to --remove-home usuario. para que guarde info, hay mas opciones que puedo mirar en man deluser
+
+which me devuelve ruta al archivo
+
+chage modifica los campos del ficheros del /etc/shadow
+
+cuota de inodos y de bloques y de discos
+sudo apt install quota para chequear cuotas
+cuotas se instalan por particiones (cada particion tiene que tener sus propias cuotas)
+mount para ver los sistemas de archivos montados, entre () pone sistema de montaje y las modifico para que soporte lo qye voy a hacer: editar fstab que contiene puntos de montaje y cosas, hacer un backup antes de tocar fstab (sudo /etc/fstab /etc/fstab.original) sudo joe /etc/fstab, UUID es identificar del disco, añado errors=remount-ro,usrquota,grpquota y ES IMPORTAMTE QUE ESTA EN UNA UNICA LINEA COMO ESTA, cambio toma efecto cuando reinicia o cdo hago sudo mount -o remount / y luego hacer sudo quotaon -guv /
+
+EJERCICIO 1
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/passwd
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ man 5 passwd
+
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+sys:x:3:3:sys:/dev:/usr/sbin/nologin
+sync:x:4:65534:sync:/bin:/bin/sync
+games:x:5:60:games:/usr/games:/usr/sbin/nologin
+man:x:6:12:man:/var/cache/man:/usr/sbin/nologin
+lp:x:7:7:lp:/var/spool/lpd:/usr/sbin/nologin
+mail:x:8:8:mail:/var/mail:/usr/sbin/nologin
+news:x:9:9:news:/var/spool/news:/usr/sbin/nologin
+uucp:x:10:10:uucp:/var/spool/uucp:/usr/sbin/nologin
+proxy:x:13:13:proxy:/bin:/usr/sbin/nologin
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+backup:x:34:34:backup:/var/backups:/usr/sbin/nologin
+list:x:38:38:Mailing List Manager:/var/list:/usr/sbin/nologin
+irc:x:39:39:ircd:/run/ircd:/usr/sbin/nologin
+_apt:x:42:65534::/nonexistent:/usr/sbin/nologin
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+systemd-network:x:998:998:systemd Network Management:/:/usr/sbin/nologin
+systemd-timesync:x:996:996:systemd Time Synchronization:/:/usr/sbin/nologin
+dhcpcd:x:100:65534:DHCP Client Daemon,,,:/usr/lib/dhcpcd:/bin/false
+messagebus:x:101:101::/nonexistent:/usr/sbin/nologin
+syslog:x:102:102::/nonexistent:/usr/sbin/nologin
+systemd-resolve:x:991:991:systemd Resolver:/:/usr/sbin/nologin
+uuidd:x:103:103::/run/uuidd:/usr/sbin/nologin
+usbmux:x:104:46:usbmux daemon,,,:/var/lib/usbmux:/usr/sbin/nologin
+tss:x:105:105:TPM software stack,,,:/var/lib/tpm:/bin/false
+systemd-oom:x:990:990:systemd Userspace OOM Killer:/:/usr/sbin/nologin
+kernoops:x:106:65534:Kernel Oops Tracking Daemon,,,:/:/usr/sbin/nologin
+whoopsie:x:107:109::/nonexistent:/bin/false
+dnsmasq:x:999:65534:dnsmasq:/var/lib/misc:/usr/sbin/nologin
+avahi:x:108:111:Avahi mDNS daemon,,,:/run/avahi-daemon:/usr/sbin/nologin
+tcpdump:x:109:112::/nonexistent:/usr/sbin/nologin
+sssd:x:110:113:SSSD system user,,,:/var/lib/sss:/usr/sbin/nologin
+speech-dispatcher:x:111:29:Speech Dispatcher,,,:/run/speech-dispatcher:/bin/false
+cups-pk-helper:x:112:114:user for cups-pk-helper service,,,:/nonexistent:/usr/sbin/nologin
+fwupd-refresh:x:989:989:Firmware update daemon:/var/lib/fwupd:/usr/sbin/nologin
+saned:x:113:116::/var/lib/saned:/usr/sbin/nologin
+geoclue:x:114:117::/var/lib/geoclue:/usr/sbin/nologin
+cups-browsed:x:115:114::/nonexistent:/usr/sbin/nologin
+hplip:x:116:7:HPLIP system user,,,:/run/hplip:/bin/false
+gnome-remote-desktop:x:988:988:GNOME Remote Desktop:/var/lib/gnome-remote-desktop:/usr/sbin/nologin
+polkitd:x:987:987:User for polkitd:/:/usr/sbin/nologin
+rtkit:x:117:119:RealtimeKit,,,:/proc:/usr/sbin/nologin
+colord:x:118:120:colord colour management daemon,,,:/var/lib/colord:/usr/sbin/nologin
+gnome-initial-setup:x:119:65534::/run/gnome-initial-setup/:/bin/false
+gdm:x:120:121:Gnome Display Manager:/var/lib/gdm3:/bin/false
+nm-openvpn:x:121:122:NetworkManager OpenVPN,,,:/var/lib/openvpn/chroot:/usr/sbin/nologin
+laura:x:1000:1000:Laura:/home/laura:/bin/bash
+_flatpak:x:122:124:Flatpak system-wide installation helper,,,:/nonexistent:/usr/sbin/nologin
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/shadow
+cat: /etc/shadow: Permiso denegado
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo cat /etc/shadow
+
+root:*:20494:0:99999:7:::
+daemon:*:20494:0:99999:7:::
+bin:*:20494:0:99999:7:::
+sys:*:20494:0:99999:7:::
+sync:*:20494:0:99999:7:::
+games:*:20494:0:99999:7:::
+man:*:20494:0:99999:7:::
+lp:*:20494:0:99999:7:::
+mail:*:20494:0:99999:7:::
+news:*:20494:0:99999:7:::
+uucp:*:20494:0:99999:7:::
+proxy:*:20494:0:99999:7:::
+www-data:*:20494:0:99999:7:::
+backup:*:20494:0:99999:7:::
+list:*:20494:0:99999:7:::
+irc:*:20494:0:99999:7:::
+_apt:*:20494:0:99999:7:::
+nobody:*:20494:0:99999:7:::
+systemd-network:!*:20494::::::
+systemd-timesync:!*:20494::::::
+dhcpcd:!:20494::::::
+messagebus:!:20494::::::
+syslog:!:20494::::::
+systemd-resolve:!*:20494::::::
+uuidd:!:20494::::::
+usbmux:!:20494::::::
+tss:!:20494::::::
+systemd-oom:!*:20494::::::
+kernoops:!:20494::::::
+whoopsie:!:20494::::::
+dnsmasq:!:20494::::::
+avahi:!:20494::::::
+tcpdump:!:20494::::::
+sssd:!:20494::::::
+speech-dispatcher:!:20494::::::
+cups-pk-helper:!:20494::::::
+fwupd-refresh:!*:20494::::::
+saned:!:20494::::::
+geoclue:!:20494::::::
+cups-browsed:!:20494::::::
+hplip:!:20494::::::
+gnome-remote-desktop:!*:20494::::::
+polkitd:!*:20494::::::
+rtkit:!:20494::::::
+colord:!:20494::::::
+gnome-initial-setup:!:20494::::::
+gdm:!:20494::::::
+nm-openvpn:!:20494::::::
+laura:$6$XZovFULVSaO5bhWc$ftyU/ArXSUjhSQaBG6IsbdUrjT5QUbgT2gHFIEQkq0u6w0K1T/cgx3n7ommq4cCWyZDNRv5fNzqpJbXDQwJOl0:20498:0:99999:7:::
+_flatpak:!:20534::::::
+
+
+CONTRASEÑA CIFRADA EN SHADOW: laura:$6$XZovFULVSaO5bhWc$ftyU/ArXSUjhSQaBG6IsbdUrjT5QUbgT2gHFIEQkq0u6w0K1T/cgx3n7ommq4cCWyZDNRv5fNzqpJbXDQwJOl0:20498:0:99999:7:::
+
+!indica cuenta bloqueada, no puedes loggear
+: indica separador
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ man 5 shadow
+
+
+EJERCICIO 2
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/group
+root:x:0:
+daemon:x:1:
+bin:x:2:
+sys:x:3:
+adm:x:4:syslog,laura
+tty:x:5:
+disk:x:6:
+lp:x:7:
+mail:x:8:
+news:x:9:
+uucp:x:10:
+man:x:12:
+proxy:x:13:
+kmem:x:15:
+dialout:x:20:
+fax:x:21:
+voice:x:22:
+cdrom:x:24:laura
+floppy:x:25:
+tape:x:26:
+sudo:x:27:laura
+audio:x:29:
+dip:x:30:laura
+www-data:x:33:
+backup:x:34:
+operator:x:37:
+list:x:38:
+irc:x:39:
+src:x:40:
+shadow:x:42:
+utmp:x:43:
+video:x:44:
+sasl:x:45:
+plugdev:x:46:laura
+staff:x:50:
+games:x:60:
+users:x:100:laura
+nogroup:x:65534:
+systemd-journal:x:999:
+systemd-network:x:998:
+crontab:x:997:
+systemd-timesync:x:996:
+input:x:995:
+sgx:x:994:
+kvm:x:993:
+render:x:992:
+messagebus:x:101:
+syslog:x:102:
+systemd-resolve:x:991:
+uuidd:x:103:
+_ssh:x:104:
+tss:x:105:
+ssl-cert:x:106:
+systemd-oom:x:990:
+bluetooth:x:107:
+rdma:x:108:
+whoopsie:x:109:
+netdev:x:110:
+avahi:x:111:
+tcpdump:x:112:
+sssd:x:113:
+lpadmin:x:114:laura
+fwupd-refresh:x:989:
+scanner:x:115:saned
+saned:x:116:
+geoclue:x:117:
+pipewire:x:118:
+gnome-remote-desktop:x:988:
+polkitd:x:987:
+rtkit:x:119:
+colord:x:120:
+gdm:x:121:
+nm-openvpn:x:122:
+lxd:x:123:
+laura:x:1000:
+gamemode:x:986:
+gnome-initial-setup:x:985:
+_flatpak:x:124:
+
+EJERCICIO 3
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/adduser.conf
+# /etc/adduser.conf: `adduser' configuration.
+# See adduser(8) and adduser.conf(5) for full documentation.
+
+# A commented out setting indicates that this is the default in the
+# code. If you need to change those settings, remove the comment and
+# make your intended change.
+
+# STDERRMSGLEVEL, STDOUTMSGLEVEL, and LOGMSGLEVEL set the minimum
+# priority for messages logged to syslog/journal and the console,
+# respectively.
+# Values are trace, debug, info, warn, err, and fatal.
+# Messages with the set priority or higher get logged to the
+# respective medium.
+#STDERRMSGLEVEL=warn
+#STDOUTMSGLEVEL=info
+#SYSLOGLEVEL=info
+
+# The login shell to be used for all new users.
+# Default: DSHELL=/bin/bash
+#DSHELL=/bin/bash
+
+# The directory in which new home directories should  be  created.
+# Default: DHOME=/home
+# DHOME=/home
+
+# The directory from which skeletal user configuration files
+# will be copied.
+# Default: SKEL=/etc/skel
+#SKEL=/etc/skel
+
+# Specify inclusive ranges of UIDs and GIDs from which UIDs and GIDs
+# for system users, system groups, non-system users and non-system groups
+# can be dynamically allocated.
+# Default: FIRST_SYSTEM_UID=100, LAST_SYSTEM_UID=999
+#FIRST_SYSTEM_UID=100
+#LAST_SYSTEM_UID=999
+
+# Default: FIRST_SYSTEM_GID=100, LAST_SYSTEM_GID=999
+#FIRST_SYSTEM_GID=100
+#LAST_SYSTEM_GID=999
+
+# Default: FIRST_UID=1000, LAST_UID=59999
+#FIRST_UID=1000
+#LAST_UID=59999
+
+# Default: FIRST_GID=1000, LAST_GID=59999
+#FIRST_GID=1000
+#LAST_GID=59999
+
+# Specify a file or a directory containing UID and GID pool.
+#UID_POOL=/etc/adduser-pool.conf
+#UID_POOL=/etc/adduser-pool.d/
+#GID_POOL=/etc/adduser-pool.conf
+#GID_POOL=/etc/adduser-pool.d/
+
+# Specify whether each created non-system user will be
+# given their own group to use.
+# Default: USERGROUPS=yes
+#USERGROUPS=yes
+
+# Defines the groupname or GID of the group all newly-created
+# non-system users are placed into.
+# It is a configuration error to define both variables
+# even if the values are consistent.
+# Default: USERS_GID=undefined, USERS_GROUP=users
+#USERS_GID=100
+#USERS_GROUP=users
+
+# The permissions mode for home directories of non-system users.
+# Default: DIR_MODE=0750
+#DIR_MODE=0750
+
+# The permissions mode for home directories of system users.
+# Default: SYS_DIR_MODE=0750
+#SYS_DIR_MODE=0750
+
+# If set to a nonempty value, new users will have quotas copied
+# from that user with `edquota -p QUOTAUSER newuser'
+# Default: QUOTAUSER=""
+#QUOTAUSER=""
+
+# Non-system user- and groupnames are checked against this regular
+# expression.
+# Default: NAME_REGEX="^[a-z][-a-z0-9_]*\$?$"
+#NAME_REGEX="^[a-z][-a-z0-9_]*\$?$"
+
+# System user- and groupnames are checked against this regular
+# expression.
+# Default: SYS_NAME_REGEX="^[A-Za-z_][-A-Za-z0-9_]*\$?$"
+#SYS_NAME_REGEX="^[A-Za-z_][-A-Za-z0-9_]*\$?$"
+
+# When populating the newly created home directory of a non-system user,
+# files in SKEL matching this regex are not copied.
+# Default: SKEL_IGNORE_REGEX="\.(dpkg|ucf)-(old|new|dist|save)$"
+#SKEL_IGNORE_REGEX="\.(dpkg|ucf)-(old|new|dist|save)$"
+
+# list of groups that new non-system users will be added to
+# if ADD_EXTRA_GROUPS is non-zero or set on the command line.
+# Default: EXTRA_GROUPS="users"
+#EXTRA_GROUPS="users"
+
+# Setting this to something other than 0 will cause adduser to add
+# newly created non-system users to the list of groups defined by
+# EXTRA_GROUPS.
+# Default: ADD_EXTRA_GROUPS=0
+#ADD_EXTRA_GROUPS=0
+
+# use extrausers by default
+#USE_EXTRAUSERS=1
+
+EJERCICIO 4
+ANTES:
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/group
+root:x:0:
+daemon:x:1:
+bin:x:2:
+sys:x:3:
+adm:x:4:syslog,laura
+tty:x:5:
+disk:x:6:
+lp:x:7:
+mail:x:8:
+news:x:9:
+uucp:x:10:
+man:x:12:
+proxy:x:13:
+kmem:x:15:
+dialout:x:20:
+fax:x:21:
+voice:x:22:
+cdrom:x:24:laura
+floppy:x:25:
+tape:x:26:
+sudo:x:27:laura
+audio:x:29:
+dip:x:30:laura
+www-data:x:33:
+backup:x:34:
+operator:x:37:
+list:x:38:
+irc:x:39:
+src:x:40:
+shadow:x:42:
+utmp:x:43:
+video:x:44:
+sasl:x:45:
+plugdev:x:46:laura
+staff:x:50:
+games:x:60:
+users:x:100:laura
+nogroup:x:65534:
+systemd-journal:x:999:
+systemd-network:x:998:
+crontab:x:997:
+systemd-timesync:x:996:
+input:x:995:
+sgx:x:994:
+kvm:x:993:
+render:x:992:
+messagebus:x:101:
+syslog:x:102:
+systemd-resolve:x:991:
+uuidd:x:103:
+_ssh:x:104:
+tss:x:105:
+ssl-cert:x:106:
+systemd-oom:x:990:
+bluetooth:x:107:
+rdma:x:108:
+whoopsie:x:109:
+netdev:x:110:
+avahi:x:111:
+tcpdump:x:112:
+sssd:x:113:
+lpadmin:x:114:laura
+fwupd-refresh:x:989:
+scanner:x:115:saned
+saned:x:116:
+geoclue:x:117:
+pipewire:x:118:
+gnome-remote-desktop:x:988:
+polkitd:x:987:
+rtkit:x:119:
+colord:x:120:
+gdm:x:121:
+nm-openvpn:x:122:
+lxd:x:123:
+laura:x:1000:
+gamemode:x:986:
+gnome-initial-setup:x:985:
+_flatpak:x:124:
+
+MAL PORQUE ES DE SISTEMA Y LO HAGO NORMAL
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo adduser us2
+info: Añadiendo el usuario `us2' ...
+info: Selecting UID/GID from range 1000 to 59999 ...
+info: Añadiendo el nuevo grupo `us2' (1001) ...
+info: Adding new user `us2' (1001) with group `us2 (1001)' ...
+info: Creando el directorio personal `/home/us2' ...
+info: Copiando los ficheros desde `/etc/skel' ...
+Nueva contraseña: 
+CONTRASEÑA INCORRECTA: La contraseña tiene menos de 8 caracteres
+Vuelva a escribir la nueva contraseña: 
+passwd: contraseña actualizada correctamente
+Cambiando la información de usuario para us2
+Introduzca el nuevo valor, o presione INTRO para el predeterminado
+	Nombre completo []: usuario dos
+	Número de habitación []: h2
+	Teléfono del trabajo []: 666666666
+	Teléfono de casa []: 555555555
+	Otro []: nada
+¿Es correcta la información? [S/n] S
+info: Adding new user `us2' to supplemental / extra groups `users' ...
+info: Añadiendo al usuario `us2' al grupo `users' ...
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/passwd
+us2:x:1001:1001:usuario dos,h2,666666666,555555555,nada:/home/us2:/bin/bash
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/group
+us2:x:1001:
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo adduser --system us2sistema
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo deluser us2sistema
+[sudo] contraseña para laura: 
+info: Eliminando el «crontab» ...
+info: Eliminando al usuario `us2sistema' ...
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo adduser --system usuariosistema
+info: Seleccionando un UID del rango 100 a 999 ...
+
+info: Añadiendo el usuario del sistema `usuariosistema' (UID 123) ...
+info: Añadiendo un nuevo usuario `usuariosistema' (UID 123) con grupo `nogroup' ...
+info: Not creating `/nonexistent'.
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/passwd
+usuariosistema:x:123:65534::/nonexistent:/usr/sbin/nologin
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/group
+us2:x:1001:
+practica8:x:1002:
+
+
+EJERCICIO 5
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo addgroup practica8
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/group
+practica8:x:1002:
+
+EJERCICIO 6
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo joe /etc/adduser.conf
+
+# Specify whether each created non-system user will be
+# given their own group to use.
+# Default: USERGROUPS=yes
+USERGROUPS=no
+
+# Default: USERS_GID=1002, USERS_GROUP=users
+USERS_GID=1002
+#USERS_GROUP=users
+
+EJERCICIO 7
+EN AMBOS PONGO MI CONTRASEÑA
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo adduser user1
+info: Añadiendo el usuario `user1' ...
+info: Selecting UID/GID from range 1000 to 59999 ...
+info: Adding new user `user1' (1003) with group `practica8 (1002)' ...
+info: Creando el directorio personal `/home/user1' ...
+info: Copiando los ficheros desde `/etc/skel' ...
+Nueva contraseña: 
+CONTRASEÑA INCORRECTA: La contraseña tiene menos de 8 caracteres
+Vuelva a escribir la nueva contraseña: 
+Las contraseñas no coinciden.
+Nueva contraseña: 
+CONTRASEÑA INCORRECTA: La contraseña no supera la verificación de diccionario - Está basada en una palabra del diccionario.
+Vuelva a escribir la nueva contraseña: 
+Las contraseñas no coinciden.
+Nueva contraseña: 
+Vuelva a escribir la nueva contraseña: 
+passwd: contraseña actualizada correctamente
+Cambiando la información de usuario para user1
+Introduzca el nuevo valor, o presione INTRO para el predeterminado
+	Nombre completo []: usuario uno
+	Número de habitación []: 1
+	Teléfono del trabajo []: 111111111
+	Teléfono de casa []: 111111111
+	Otro []: nada
+¿Es correcta la información? [S/n] S
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo adduser user2
+
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/passwd
+user1:x:1003:1002:usuario uno,1,111111111,111111111,nada:/home/user1:/bin/bash
+user2:x:1004:1002:usuario dos,2,222222222,222222222,nada:/home/user2:/bin/bash
+
+EJERCICIO 8
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo usermod -aG users user1
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo usermod -aG users user2
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ cat /etc/group
+users:x:100:laura,us2,user1,user2
+
+EJERCICIO 9
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo usermod -m -d /home/user2b user2
+
+EJERCICIO 10
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo su user2
+user2@laura-IdeaPad-Slim-3-15IRH8:/home/laura$ pwd
+/home/laura
+user2@laura-IdeaPad-Slim-3-15IRH8:/home/laura$ exit
+
+EJERCICIO 11
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo deluser --backup --backup-to /home --remove-home user1
+
+EJERCICIO 12
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo adduser --uid 500 --disabled-password user3
+
+EJERCICIO 13
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo apt install ksh
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo chsh -s $(which ksh) user3
+
+EJERCICIO 14
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo -l chage user3
+/usr/bin/chage user3
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo chage -l user3
+Último cambio de contraseña : mar 24, 2026
+La contraseña caduca: nunca
+Contraseña inactiva: nunca
+La cuenta caduca: nunca
+Número de días mínimo entre cambio de contraseña: 0
+Número de días máximo entre cambio de contraseña: 99999
+Número de días de aviso antes de que caduque la contraseña: 7
+
+EJERCICIO 15
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo chage -E 2023-06-01 user2
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo chage -l user2
+
+EJERCICIO 16
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo delgroup practica8
+info: Eliminando al grupo `practica8' ...
+groupdel: no se pudo eliminar el grupo primario del usuario «user2»
+fatal: `/sbin/groupdel practica8' devolvió el código de error 8. Saliendo.
+
+EJERCICIO 17
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo apt install quota
+
+EJERCICIO 18
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ mount
+
+EJERCICIO 19
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo cp /etc/fstab /etc/fstab.original
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo joe /etc/fstab
+1bf3-4b0f-bbd7-efce19a41274 / ext4 errors=remount-ro,usrquota,grpquota 0 1
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo mount -o remount /
+mount: (consejo) fstab ha sido modificado, pero systemd sigue utilizando
+       la versión antigua; utilice 'systemctl daemon-reload' para recargar.
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo systemctl daemon-reload
+
+EJERCICIO 20
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo quotacheck -ugm /
+
+EJERCICIO 21
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo find / -name "aquota.user"
+find: ‘/run/user/1000/gvfs’: Permiso denegado
+find: ‘/run/user/1000/doc’: Permiso denegado
+/aquota.user
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ ls -la / | grep aquota
+-rw-------   1 root root       9216 mar 24 10:00 aquota.group
+-rw-------   1 root root       9216 mar 24 10:00 aquota.user
+
+EJERCICIO 22
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo quotaon -guv /
+
+EJERCICIO 23
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo adduser user4
+
+EJERCICIO 24
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo edquota user4
+Cuotas de disco para user user4 (uid 1003):
+  Sist. arch.                  bloques     blando       duro     inodos   blando     duro
+  /dev/nvme0n1p5                   20         0        0          5        120       150
+
+EJERCICIO 25
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo repquota -u /
+
+EJERCICIO 26
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo edquota -t
+
+Período de gracia antes de imponer límites blandos para users:
+La unidad de tiempo puede ser: días, horas, minutos, o segundos
+    Sist. arch.          Periodo gracia bloque   Periodo gracia inodo
+  /dev/nvme0n1p5                 3days                 3days
+
+
+EJERCICIO 27
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ sudo passwd user4
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ su user4
+
+EJERCICIO 28
+user4@laura-IdeaPad-Slim-3-15IRH8:/home/laura$ quota user4
+Cuotas de disco para user user4 (uid 1003): 
+Sistema de archivos bloques   quota límite  graciaarchivos   quota límite  gracia
+ /dev/nvme0n1p5      20       0       0               5     120     150 
+ 
+EJERCICIO 29
+user4@laura-IdeaPad-Slim-3-15IRH8:~$ for i in $(seq 1 200); do touch archivo$i; done
+touch: no se puede efectuar `touch' sobre 'archivo146': Se ha excedido la cuota de disco
+

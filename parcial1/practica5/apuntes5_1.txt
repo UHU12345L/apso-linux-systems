@@ -1,0 +1,109 @@
+\u = nombre de usuario (laura.mata)
+$PWD = ruta actual (se actualiza automáticamente al hacer cd)
+
+EJERCICIO 1
+laura.mata@polifemo:~$ mkdir -p prac5/prac51 prac5/prac52 prac5/guiones
+
+EJERCICIO 2
+laura.mata@polifemo:~$ joe .profile
+# if running bash
+if [ -n "$BASH_VERSION" ]; then
+    # include .bashrc if it exists
+    if [ -f "$HOME/.bashrc" ]; then
+        . "$HOME/.bashrc"
+    fi
+fi
+
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/bin" ] ; then
+    PATH="$HOME/bin:$PATH"
+fi
+
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/.local/bin" ] ; then
+    PATH="$HOME/.local/bin:$PATH"
+fi
+
+echo "$(whoami), bienvenida!"
+PATH=$PATH:$HOME/prac5/guiones
+
+laura.mata@polifemo:~$ source ~/.profile
+laura.mata, bienvenida!
+laura.mata@polifemo:~$ echo $PATH
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/laura.mata/prac5/guiones
+laura.mata@polifemo:~$ 
+
+EJERCICIO 3
+laura.mata@polifemo:~$ cd prac5/guiones
+laura.mata@polifemo:~/prac5/guiones$ joe busca
+#!/bin/bash
+
+find $1 ! -type d -mtime $2
+laura.mata@polifemo:~/prac5/guiones$ busca $HOME 10
+
+EJERCICIO 4
+laura.mata@polifemo:~$ joe .profile
+
+alias listaf='ls $HOME -laR'
+alias gente='who | wc -l'
+alias saludo='date +"Hola. Son las %H horas y %M minutos del %A %d de %B de %Y. Chao"'
+
+laura.mata@polifemo:~$ source ~/.profile
+
+EJERCICIO 5
+laura.mata@polifemo:~/prac5/guiones$ joe fnuevos
+#!/bin/bash
+
+find $1 -newer $2|wc -1
+laura.mata@polifemo:~/prac5/guiones$ chmod u+x fnuevos
+
+laura.mata@polifemo:~/prac5/guiones$ joe fviejos
+#!/bin/bash
+
+find $1 ! -newer $2|wc -1
+laura.mata@polifemo:~/prac5/guiones$ chmod u+x fviejos
+
+EJERCICIO 6
+laura.mata@polifemo:~/prac5/guiones$ cd ..
+laura.mata@polifemo:~/prac5$ cd prac51
+laura.mata@polifemo:~/prac5/prac51$ joe trataf
+
+#!/bin/bash
+
+more $(find $1 -type f -name "*.txt" 2>/dev/null)
+ctrl+k x
+
+laura.mata@polifemo:~/prac5/prac51$ chmod u+x trataf
+laura.mata@polifemo:~/prac5/prac51$ cd
+laura.mata@polifemo:~$ prac5/prac51/trataf $FUENTE
+
+EJERCICIO 7
+laura.mata@polifemo:~$   joe .profile
+laura.mata@polifemo:~$ . ~/.profile
+laura.mata, bienvenida!
+laura.mata /home/laura.mata>
+
+EJERCICIO 8
+laura.mata /home/laura.mata>cat >prac5/guiones/copiar
+cp $1 $2 $3/$2
+laura.mata /home/laura.mata>chmod u+x prac5/guiones/copiar
+
+EJERCICIO 9
+laura.mata /home/laura.mata>cd prac5/guiones
+laura.mata /home/laura.mata/prac5/guiones>joe vertodo
+
+#!/bin/bash
+more $(find . ! -type d -name "s*.[cp]" -newer $1 2>/dev/null | sort)
+
+EJERCICIO 10
+laura.mata /home/laura.mata/prac5/guiones>joe infor
+#!/bin/bash
+echo $USER
+id -ng
+tty
+date
+cal 03 2026
+ctrl+k x 
+laura.mata /home/laura.mata/prac5/guiones>chmod u+x infor
+
+

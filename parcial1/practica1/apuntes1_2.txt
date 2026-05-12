@@ -1,0 +1,442 @@
+ruta: camino que seguir para localizar cualquier elemento
+directorio=carpeta
+cualquier elemento se identifica por su ruta absoluta= camino desde raiz hasta elemento
+tree muestra arbol de carpetas desde donde estoy
+ tree -L 1: primer nivel del arbol desde raiz
+ carpeta de usuario: directorio en el q estoy situado, donde esta trabajando el usuario, 
+ 
+ directorio de usuario (~$) y directorio de trabajo=lo obtengo con pwd
+ indicar mi directorio de trabajo: .
+cd: cambiar de directorio de trabajo, el de usuario nunca cambia. cd /: me cambia directorio de trabajo a / y si despues hago tree -L 1 me dice lo q cuelga de raiz
+cambiar nivel de directorio: cd, cambiar de raiz a etc por ruta absoluta: cd /etc/apt
+cd .. : volver a subir en el arbol
+
+RUTA ABSOLUTA: EMPIEZA DESDE RAIZ, camino unico
+NO FUNCIONA PORQUE ES RUTA RELATIVA Y NO ESTOY EN PADRE, desde donde estoy indico el siguiente paso que seguir para llegar donde quiero
+ruta relativa: directorio de trabajo+lo que falta para llegar a donde quiero porque no empieza desde raiz
+
+Ruta absoluta y relativa es descender en arbol de directorios, para ascender: cd ..
+
+COMANDOS:
+- para saber si existe algo que exista por letra .... empezar y dandole a tab te dice todo lo que hay que coincida
+- ls lista contenido
+- cp copia es copiar de origen a destino (cp ruta_origen ruta_destino) las rutas pueden ser absolutas o relativas
+-rm remove, pero borrar directorio: rmdir solo si esta vacio, primero tengo que borrar archivos que estan dentro
+	-(creo) borrador recursivo: rm -r
+-cat y more visualiza contenido
+	-cat: me enseña lo que hay en un fichero de texto, me pongo en el directorio donde esta el fichero y hago cat nombre_fichero
+	- cat > fichero sin indicar ningún fichero de entrada, cat lee lo que tecleas y el > redirige esa salida al fichero en lugar de a la pantalla.
+
+referirme a muchos agrupandolos por una caracteristica del nombre: 
+-usar * se sustituye por cualquier cosa incluido la nada (si no se el nombre completo de algo) eJ. a*a, o *.txt me muestra todos los txt
+- usos del *, por ejemplo copiar:
+	- cp /home/so/ficheros/*py p1 es copiar todo lo que 							este en esa direccion que sean python a p1
+- ? sustituye un solo caracter no vacio
+	- ejemplo mas raro: *.?? es cualquier fichero o nombre, y que termine en punto y dos caracteres
+- corchetes es uno solo de lo que haya en medio de los corchetes, es como una interrogacion pero solo de lo que hay en mdio
+	-se puede negar poniendo ! delante de las letras, lo primero dentro de corchete
+
+crear directorio: mkdir indicando ruta absoluta o solo nombre (ruta relativa, se pone desde donde la estes creando)
+
+ENTENDER DIFERENCIA ENTRE CAT, LESS Y MORE
+
+mostrar por pantalla un texto: echo
+crear archivo de texto: nano nuevo, se crea donde estoy
+editar un archivo (lo que hay dentro): nano seguido de la ruta y me abre un editor y salgo con ctrl+x
+otra forma de crear archivo de testo: joe seguido de ruta
+
+ctrl+k h: puedo editar y me sale todo lo que puedo hacer y haciendo otra vez ctrl+k h quito la ayuda, ctrl+x para salir y guardar y ctrl+q para salir sin guardar
+
+mv para renombrar: poner ruta igual pero con distinto nombre
+
+BUSCAR FICHERO QUE NO SE DONDE ESTA PARA SABER SU RUTA: find / -name "fichcancion" 2>/dev/null
+
+VISUALIZA DE FORMA QUE SE PARA CADA VEZ QUE SE LLENE LA PANTALLA: more
+
+CODIGO:
+
+laura.mata@polifemo:~$ ls /
+bin    initrd.img      mnt   sbin  var
+boot   initrd.img.old  opt   snap  vmlinuz
+cdrom  lib             proc  srv   vmlinuz.old
+dev    lib64           raiz  sys   webmin-setup.out
+etc    lost+found      root  tmp
+home   media           run   usr
+laura.mata@polifemo:~$ tree
+.
+└── examples.desktop
+
+0 directories, 1 file
+laura.mata@polifemo:~$ man tree
+laura.mata@polifemo:~$ tree -L
+tree: Missing argument to -L option.
+laura.mata@polifemo:~$ tree -L 1
+.
+└── examples.desktop
+
+0 directories, 1 file
+laura.mata@polifemo:~$ cd /
+laura.mata@polifemo:/$ pwd
+/
+laura.mata@polifemo:/$ tree -L 1
+.
+├── bin
+├── boot
+├── cdrom
+├── dev
+├── etc
+├── home
+├── initrd.img -> boot/initrd.img-4.15.0-213-generic
+├── initrd.img.old -> boot/initrd.img-4.15.0-212-generic
+├── lib
+├── lib64
+├── lost+found
+├── media
+├── mnt
+├── opt
+├── proc
+├── raiz
+├── root
+├── run
+├── sbin
+├── snap
+├── srv
+├── sys
+├── tmp
+├── usr
+├── var
+├── vmlinuz -> boot/vmlinuz-4.15.0-213-generic
+├── vmlinuz.old -> boot/vmlinuz-4.15.0-212-generic
+└── webmin-setup.out
+
+23 directories, 5 files
+
+laura.mata@polifemo:/$ cd /etc/apt
+laura.mata@polifemo:/etc/apt$ cd..
+cd..: command not found
+laura.mata@polifemo:/etc/apt$ cd ..
+laura.mata@polifemo:/etc$ cd /etc/apt/sources.list.d/
+laura.mata@polifemo:/etc/apt/sources.list.d$ cd ..
+laura.mata@polifemo:/etc/apt$ cd ..
+laura.mata@polifemo:/etc$ cd ..
+laura.mata@polifemo:/$ 
+
+RUTA ABSOLUTA: EMPIEZA DESDE RAIZ
+NO FUNCIONA PORQUE ES RUTA RELATIVA Y NO ESTOY EN PADRE:
+laura.mata@polifemo:/$ cd sources.list.d
+-bash: cd: sources.list.d: No such file or directory
+
+SI FUNCIONA:
+laura.mata@polifemo:/$ cd /etc/apt/sources.list.d
+
+ME COSTO DARME CUENTA DE DONDE SE PONE EL ESPACIO:
+laura.mata@polifemo:/etc/fonts$ cd conf .d
+-bash: cd: too many arguments
+laura.mata@polifemo:/etc/fonts$ cd conf .d/
+-bash: cd: too many arguments
+laura.mata@polifemo:/etc/fonts$ cd conf.d /
+-bash: cd: too many arguments
+laura.mata@polifemo:/etc/fonts$ cd conf.d/
+laura.mata@polifemo:/etc/fonts/conf.d$ 
+
+ENTENDER CAT. NO LO ENTIENDO: ls /home/so/ficheros/
+
+visualizar con more: more p1/cancion1
+visualizar con less: less p1/cancion
+
+laura.mata@polifemo:/$ ls /home/so/ficheros/ca*
+/home/so/ficheros/calendar.py
+/home/so/ficheros/camino
+/home/so/ficheros/cancion
+/home/so/ficheros/cancion~
+/home/so/ficheros/cancion1
+/home/so/ficheros/cancion1.queen
+/home/so/ficheros/cancion1.queen~
+/home/so/ficheros/cancion2.queen
+/home/so/ficheros/cancion2.queen~
+/home/so/ficheros/cancion3.queen
+/home/so/ficheros/cancion3.queen~
+/home/so/ficheros/cancion.queen
+/home/so/ficheros/cancion.txt
+/home/so/ficheros/cancionx.q4
+/home/so/ficheros/catalogo
+/home/so/ficheros/catalogo~
+
+laura.mata@polifemo:/$ ls /home/so/ficheros/*.??
+/home/so/ficheros/3335ff7593cc_disable_review_status_change.py
+/home/so/ficheros/abc.py
+/home/so/ficheros/ALCApt.py
+/home/so/ficheros/ALCConfig.py
+/home/so/ficheros/ALChacks.py
+/home/so/ficheros/ALCLog.py
+/home/so/ficheros/ALCSeenDb.py
+/home/so/ficheros/antigravity.py
+/home/so/ficheros/AptListChangesGtk.py
+/home/so/ficheros/apt_listchanges.py
+/home/so/ficheros/base64.py
+/home/so/ficheros/BaseHTTPServer1.py
+/home/so/ficheros/BaseHTTPServer.py
+/home/so/ficheros/bdb.py
+/home/so/ficheros/calendar.py
+/home/so/ficheros/cancionx.q4
+/home/so/ficheros/CGIHTTPServer.py
+/home/so/ficheros/changelog.py
+/home/so/ficheros/chunk.py
+/home/so/ficheros/cmd.py
+/home/so/ficheros/codeop.py
+/home/so/ficheros/collections.py
+/home/so/ficheros/Cookie.py
+/home/so/ficheros/copy_reg.py
+/home/so/ficheros/cProfile.py
+/home/so/ficheros/create_axi_noc.py
+/home/so/ficheros/dbhash.py
+/home/so/ficheros/DebianFiles8.py
+/home/so/ficheros/DebianFiles.py
+/home/so/ficheros/decimal.py
+/home/so/ficheros/difflib.py
+/home/so/ficheros/dumbdbm.py
+/home/so/ficheros/dummy_thread.py
+/home/so/ficheros/eduroam-linux-uhu.py
+/home/so/ficheros/ftplib.py
+/home/so/ficheros/gen_iface.py
+/home/so/ficheros/gerrit_changed_files_to_skipfile.py
+/home/so/ficheros/getopt.py
+/home/so/ficheros/gettext.py
+/home/so/ficheros/gzip.py
+/home/so/ficheros/hmac.py
+/home/so/ficheros/htmlentitydefs.py
+/home/so/ficheros/httplib.py
+/home/so/ficheros/imghdr.py
+/home/so/ficheros/imputil.py
+/home/so/ficheros/inspect.py
+/home/so/ficheros/libstdc++.so.6.0.16-gdb.py
+/home/so/ficheros/libstdc++.so.6.0.18-gdb.py
+/home/so/ficheros/libstdc++.so.6.0.22-gdb.py
+/home/so/ficheros/linecache.py
+/home/so/ficheros/locale.py
+/home/so/ficheros/mailcap.py
+/home/so/ficheros/markupbase.py
+/home/so/ficheros/meld-compare.py
+/home/so/ficheros/mhlib.py
+/home/so/ficheros/modulefinder.py
+/home/so/ficheros/_MozillaCookieJar.py
+/home/so/ficheros/netrc.py
+/home/so/ficheros/optparse.py
+/home/so/ficheros/os2emxpath.py
+/home/so/ficheros/pickle.py
+/home/so/ficheros/platform.py
+/home/so/ficheros/posixfile.py
+/home/so/ficheros/posixpath.py
+/home/so/ficheros/profile.py
+/home/so/ficheros/pty.py
+/home/so/ficheros/random.py
+/home/so/ficheros/rexec.py
+/home/so/ficheros/rfc822.py
+/home/so/ficheros/rlcompleter.py
+/home/so/ficheros/run_build_tests.py
+/home/so/ficheros/sdxsyschk.py
+/home/so/ficheros/sets.py
+/home/so/ficheros/shelve.py
+/home/so/ficheros/shutil.py
+/home/so/ficheros/SimpleHTTPServer.py
+/home/so/ficheros/smtpd.py
+/home/so/ficheros/spec.py
+/home/so/ficheros/ssl.py
+/home/so/ficheros/string.py
+/home/so/ficheros/_strptime.py
+/home/so/ficheros/sunaudio.py
+/home/so/ficheros/sunau.py
+/home/so/ficheros/symbol.py
+/home/so/ficheros/_sysconfigdata.py
+/home/so/ficheros/sysconwrite.py
+/home/so/ficheros/telnetlib.py
+/home/so/ficheros/test_propgrid.py
+/home/so/ficheros/Tetris.py
+/home/so/ficheros/textwrap.py
+/home/so/ficheros/_threading_local.py
+/home/so/ficheros/threading.py
+/home/so/ficheros/timeit.py
+/home/so/ficheros/types.py
+/home/so/ficheros/update_ipxact.py
+/home/so/ficheros/webbrowser.py
+/home/so/ficheros/whichdb.py
+/home/so/ficheros/xdrlib.py
+/home/so/ficheros/xmlrpclib.py
+
+laura.mata@polifemo:/$ echo hola+
+hola+
+
+
+EJERCICIO 1
+laura.mata@polifemo:/$ echo "Practica 1: Manejo de Shell - Inicio..."
+Practica 1: Manejo de Shell - Inicio...
+
+EJERCICIO 2
+laura.mata@polifemo:/$ ls
+
+EJERCICIO 3
+laura.mata@polifemo:/$ ls -l
+
+EJERCICIO 4
+cuidado no hacerlo sobre el raiz
+laura.mata@polifemo:~$ mkdir ModuloI
+
+EJERCICIO 5
+laura.mata@polifemo:~$ mkdir ModuloI/Practica1
+
+EJERCICIO 6
+laura.mata@polifemo:~$ cd ModuloI
+laura.mata@polifemo:~/ModuloI$ cd Practica1
+laura.mata@polifemo:~/ModuloI/Practica1$ 
+
+EJERCICIO 7
+laura.mata@polifemo:~/ModuloI/Practica1$ mkdir Datos
+laura.mata@polifemo:~$ mkdir /home/laura.mata/ModuloI/Practica1/Datos/Temporal
+laura.mata@polifemo:~$ mkdir /home/laura.mata/ModuloI/Practica1/Datos/basura
+
+EJERCICIO 8
+laura.mata@polifemo:~$ ls -l
+total 16
+-rw-r--r-- 1 laura.mata users 8980 feb 17 08:54 examples.desktop
+drwxr-xr-x 3 laura.mata users 4096 feb 25 20:35 ModuloI
+laura.mata@polifemo:~$ ls -l /home/laura.mata/Modulo1/Practica1
+ls: cannot access '/home/laura.mata/Modulo1/Practica1': No such file or directory
+laura.mata@polifemo:~$ ls -l /home/laura.mata/ModuloI/Practica1
+total 4
+drwxr-xr-x 4 laura.mata users 4096 feb 25 20:46 Datos
+
+EJERCICIO 9
+laura.mata@polifemo:~$ ls -l /
+laura.mata@polifemo:~$ ls ../../..
+
+EJERCICIO 10
+laura.mata@polifemo:~/ModuloI/Practica1$ cp ../../../so/ficheros/soneto ../../../so/ficheros/cancion .
+laura.mata@polifemo:~/ModuloI/Practica1$ ls
+cancion  Datos  soneto
+
+EJERCICIO 11
+laura.mata@polifemo:~$ cd /home/laura.mata/ModuloI
+
+EJERCICIO 12
+laura.mata@polifemo:~/ModuloI/Practica1$ cp soneto Datos/Temporal/estrofa
+
+EJERCICIO 13
+laura.mata@polifemo:~/ModuloI/Practica1$ mv cancion Datos
+laura.mata@polifemo:~/ModuloI/Practica1$ ls
+Datos  soneto
+laura.mata@polifemo:~/ModuloI/Practica1$ cd Datos
+laura.mata@polifemo:~/ModuloI/Practica1/Datos$ ls
+basura  cancion  Temporal
+
+EJERCICIO 14
+laura.mata@polifemo:~/ModuloI/Practica1/Datos/Temporal$ cat estrofa
+
+EJERCICIO 15
+laura.mata@polifemo:~/ModuloI$ mv Practica1/soneto Practica1/verso
+
+EJERCICIO 16
+laura.mata@polifemo:~$ cp /home/so/ficheros/f* /home/laura.mata/ModuloI/Practica1/Datos
+ 
+EJERCICIO 17
+a) laura.mata@polifemo:/home/so/ficheros$ ls -l *[0-9]
+ laura.mata@polifemo:/home/so/ficheros$ ls -l *[0123456789]
+ 
+b) laura.mata@polifemo:/home/so/ficheros$ ls -l [!AEIOUaeiou]*
+
+c) laura.mata@polifemo:/home/so/ficheros$ ls -l [!0-9]*
+
+d) laura.mata@polifemo:/home/so/ficheros$ ls -l *.???
+
+e) NO: laura.mata@polifemo:/home/so/ficheros$ ls -l *.???*
+SI: laura.mata@polifemo:/home/so/ficheros$ ls -l *.????*
+
+f)NO: laura.mata@polifemo:/home/so/ficheros$ ls -l [A-z]*.bak
+SI: laura.mata@polifemo:/home/so/ficheros$ ls -l [A-Za-z]*.bak
+laura.mata@polifemo:/home/so/ficheros$ ls -l [a-zA-Z]*.bak
+
+EJERCICIO 18
+laura.mata@polifemo:~/ModuloI/Practica1/Datos$ rm ??
+
+EJERCICIO 19
+laura.mata@polifemo:~/ModuloI/Practica1/Datos$ cp *[0-9] /home/laura.mata/ModuloI/Practica1/Datos/Temporal
+
+EJERCICIO 20
+laura.mata@polifemo:~$ find / -name "fichcancion" 2>/dev/null
+laura.mata@polifemo:~$ more /home/so/ficheros/fichcancion
+
+EJERCICIO 21
+AYUDA EN MAN: man -l, /size->-S, invertir orden /reverse->r, formato largo: -l, incluir subdirectorios: -R, directorio de usuario: ~
+laura.mata@polifemo:~$ ls -lRSr ~
+
+EJERCICIO 22
+laura.mata@polifemo:~$ man rm
+-r, -R, --recursive borra  los   contenidos   de   los   directorios recursivamente
+
+EJERCICIO 23
+laura.mata@polifemo:~$ rm -r ModuloI/Practica1/Datos/Temporal
+
+Vaciar basura, Borrar basura, Vaciar Temporal, Borrar Temporal:
+rm Practica1/Temporal/basura/*
+rmdir Practica1/Temporal/basura
+rm Practica1/Temporal/*
+rmdir Practica1/Temporal
+
+EJERCICIO 24
+laura.mata@polifemo:~$ mkdir /home/laura.mata/ModuloI/Practica1/Datos/tmpfiles
+
+EJERCICIO 25
+laura.mata@polifemo:~/ModuloI/Practica1/Datos/tmpfiles$ joe file1.txt
+
+luego Ctrl+K X. guardar, laura.mata@polifemo:~/ModuloI/Practica1/Datos/tmpfiles$ cat file1.txt
+ comprobar que se guardo bien 
+EJERCICIO 26
+laura.mata@polifemo:~/ModuloI/Practica1/Datos/tmpfiles$ cat > file2.txt
+y ctrl+D
+
+EJERCICIO 27cd ..
+laura.mata@polifemo:~/ModuloI$ cat Practica1/Datos/tmpfiles/file1.txt Practica1/Datos/tmpfiles/file2.txt
+(ruta relativa desde ModuloI)
+
+EJERCICIO 28
+laura.mata@polifemo:~$ joe /home/laura.mata/ModuloI/Practica1/Datos/tmpfiles/file1.txt
+
+escribi
+Mantén Ctrl pulsado
+Pulsa K sin soltar Ctrl
+Suelta todo
+Pulsa X sola
+
+EJERCICIO 29
+laura.mata@polifemo:~$ more -5 /home/laura.mata/ModuloI/Practica1/Datos/tmpfiles/file1.txt
+
+EJERCICIO 30
+laura.mata@polifemo:~$ joe /home/laura.mata/ModuloI/Practica1/Datos/tmpfiles/file-text.txt
+
+EJERCICIO 31
+laura.mata@polifemo:~$ ls -l /home/laura.mata/ModuloI/Practica1/Datos/tmpfiles/*-*
+
+EJERCICIO 32
+directorio personal en un solo comando: cd o cd~
+
+EJERCICIO 33
+laura.mata@polifemo:~$ cd /home/laura.mata/ModuloI/Practica1/Datoslaura.mata@polifemo:~/ModuloI/Practica1/Datos$ rm /home/laura.mata/ModuloI/Practica1/Datos/tmpfiles/file2.txt
+
+EJERCICIO 34
+aura.mata@polifemo:~/ModuloI/Practica1/Datos$ rm tmpfiles/file1.txt
+laura.mata@polifemo:~/ModuloI/Practica1/Datos$ rm tmpfiles/file-text.txt
+laura.mata@polifemo:~/ModuloI/Practica1/Datos$ rm tmpfiles/file1.txt~
+laura.mata@polifemo:~/ModuloI/Practica1/Datos$ rmdir tmpfiles
+
+
+EJERCICIO 35
+laura.mata@polifemo:~$ clear
+
+EJERCICIO 36
+laura.mata@polifemo:~$ echo “Práctica 1: Manejo de Shell… Finalizada”
+“Práctica 1: Manejo de Shell… Finalizada”
+
+EJERCICIO 37
+laura.mata@polifemo:~$ exit
+logout
+Connection to 172.17.21.248 closed.
+

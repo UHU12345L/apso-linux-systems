@@ -1,0 +1,55 @@
+#include <stdio.h>
+#include <unistd.h> 
+#include <stdlib.h>
+#include <sys/wait.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <sys/ipc.h>
+#include <sys/msg.h>
+#include <stdlib.h>
+
+struct m1{
+    long tipo;
+    int num;
+};
+int main(){
+        struct m1 dato;
+
+    printf("Hola soy B con pid %d\n", getpid());
+    if(mkfifo("fifoBC", 0600)==-1) perror("B: Error mkfifo");
+
+    key_t nombre=ftok("./Makefile",45);
+    if(nombre==-1) perror("B: No se puede ftok");
+
+    int cola1=msgget(nombre, 0600|IPC_CREAT);
+    if(cola1==-1) perror("No puedo en cola 1");
+
+    int vpidc=fork();
+    if (vpidc==0){
+        execl("PC", "PC", NULL);
+        perror("Error crear c");
+        exit(-1);
+    }else if(vpidc==-1){
+        perror("B: Error fork");
+    }
+
+    printf("B: Creando fifo\n");
+
+    int f1=open("fifoBC", O_WRONLY);
+    if(f1==-1)perror("B:Error abriendo fifo");
+
+    int pida=getppid();
+
+    if(write(f1, &pida, sizeof(pida))==-1) perror("Error escribir en fifo");
+    wait(NULL);
+    close(f1);
+
+    if(msgrcv(cola1, &dato, sizeof(dato)-sizeof(long), 1,0) ==-1) perror("error rcv B");
+
+
+    printf("Adios soy B\n");
+    unlink("fifoBC");
+    msgctl(cola1, IPC_RMID,NULL);
+    return 0;
+}

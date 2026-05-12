@@ -1,0 +1,180 @@
+cat: mostrar por pantalla lo que contiene un fichero
+
+sort: ordenar. puede obtener la info a ordenar desde teclado poniendo solo sort, sin seguirlo de fichero o texto ni nada, para acabar de meter palabras, hago ctrl+d
+ej: laura.mata@polifemo:~$ sort 
+baca
+coche
+casa
+avionavion
+baca
+casa
+coche
+
+ver lo que estoy ejecutando: ps -u laura.mata
+
+redireccion: indicar donde quiero obtener el resultado de la salida. lo normal, si no indico nada es (indicado en una tala):
+	- Entrada: teclada
+	- salida valida: pantalla
+	- salida fallida o de errores: pantalla
+con redireccion modifico lo de arriba, es decir, donde obtener resultado de operacion que he hecho
+
+mirar awk para formatos
+
+MAL:
+orden < entrada : orden va a pedir informacion desde esa entrada, esa orden se va a ejecutar en lugar de teniendo lo de la tabla anterior, con lo que pongo en entrada
+
+orden > destino : orden va a mostrar su resultado en destino, lee desde teclado, muestra info valida por fichero dos y errores por pantalla. esto sobreescribe lo que habia antes en destino
+
+orden >> destino : orden va a mostrar su resultado en destino, lee desde teclado, muestra info errores por fichero dos y valida por pantalla. haciendolo asi NO sobreescribe lo que habia antes
+
+
+NO ENTIENDO EL USO DEL 2 haciendo orden 2> destino solo añade
+
+orden &> destino:todo lo que muestre orden a un fichero, errores y normal
+
+BIEN:
+orden < fichero: Lee la entrada desde fichero en lugar del teclado
+
+orden > fichero: Redirige la salida normal (canal 1) a fichero. Sobreescribe
+
+orden >> fichero: Redirige la salida normal (canal 1) a fichero. Añade al final
+
+orden 2> fichero: Redirige solo los errores (canal 2) a fichero. sobreescribe
+
+orden 2>> fichero: Redirige errores a fichero. Añade al final
+
+orden &> fichero: Redirige todo (canal 1 y canal 2) a fichero. Sobreescribe
+
+orden &>> fichero: Redirige todo (canal 1 y canal 2) a fichero. Añade al final
+
+orden > fichero 2>&1: Igual que &>, pero más explícito: errores van al mismo sitio que la salida. Sobreescribe
+
+cat: coge info por teclado
+
+cat>uno lo que escribo por teclado lo escribe en uno. he creado un archovo y he escrito directamente por teclado
+
+Mandar info para que desaparezca: usar > a dev/null
+
+Tuberias/pipe/filtros<: | con AltGr+1, lo que hace es refinar salida de una orden1 con otra orden_nueva (orden_nueva es una orden que modifca contenido de un archivo): orden1|orden_nueva. orden_nueva usa solucion de orden1 para trabajar
+
+ordenes que manipulan/busca/cuenta/... hace cosas en general con info de un archivo y necesitan un archivo de texto para trabajar: grep, wc, sort, tail, head, cat
+
+ej: find ... |
+ej2: laura.mata@polifemo:~$ who
+laura.mata@polifemo:~$ who | grep juan
+juanrafael.reyes pts/7        2026-03-04 19:46 (150.214.167.251)
+juanpablo.mejias pts/10       2026-03-04 19:55 (172.17.20.11)
+juanrafael.reyes pts/14       2026-03-04 19:46 (150.214.167.251)
+laura.mata@polifemo:~$ who | grep juan | wc -l
+3
+
+Sustitucion de ordenes: $(orden) o òrden`es acento del [. en la misma linea donde escribo orden, voy a sustituir otra orden como parte de la escritura de la orden que estoy haciendo.
+es como que > trabaja con una especie de "copia" y sustitucion con lo de verdad, por ejemplo si hacer mkdir o rm
+
+ej: rm $(find -type f -name "*o") borra todo lo que encuentre find
+ej2: cp $(find -type f -name "*o") c3 copia todo lo que encuentre find a c3
+
+ejecucion en segundo plano: instruccion & (&detras) . sales con ctrl+c, dormirlo con ctrl+z
+
+xeyes, xcalc
+saber trabajos en 2ºplano: jobs
+
+fg: numero_de_trabajo_del_trabajo_segundo_plano lo pone en primer plano. bg al reves
+
+EJERCICIO 1
+laura.mata@polifemo:~$ echo "Practica 3: Manejo de Shell - Inicio..."
+
+EJERCICIO 2
+laura.mata@polifemo:~$ mkdir /home/laura.mata/ModuloI/Practica3 
+laura.mata@polifemo:~$ cd ModuloI
+laura.mata@polifemo:~/ModuloI$ cd Practica3
+
+EJERCICIO 3
+laura.mata@polifemo:~/ModuloI/Practica3$ find ~ -type f -size -100c -printf "%f %s\n"
+laura.mata@polifemo:~$ find -type f -size -100c -printf "%f %s\n"
+
+EJERCICIO 4
+laura.mata@polifemo:~/ModuloI$ cp /home/so/ficheros/infinito /home/laura.mata/ModuloI/Practica3
+
+EJERCICIO 5
+laura.mata@polifemo:/$ chmod a+x /home/laura.mata/ModuloI/Practica3/infinito
+
+EJERCICIO 6
+laura.mata@polifemo:/$ /home/laura.mata/ModuloI/Practica3/infinito
+
+EJERCICIO 7
+laura.mata@polifemo:~$ ps -u laura.mata
+Esto no acaba .....
+
+EJERCICIO 8
+hago ctrl+c
+
+EJERCICIO 9
+laura.mata@polifemo:/$ /home/laura.mata/ModuloI/Practica3/infinito &
+[1] 13627
+
+EJERCICIO 10
+en otro terminal: laura.mata@polifemo:~$ ps -u laura.mata
+en el mismo: jobs
+[1]+  Running                 /home/laura.mata/ModuloI/Practica3/infinito &
+
+EJERCICIO 11
+laura.mata@polifemo:/$ fg 1
+/home/laura.mata/ModuloI/Practica3/infinito
+^C
+
+EJERCICIO 12
+laura.mata@polifemo:/$ find ~ -type f -size -100c -printf "%f %s\n" > /home/laura.mata/ModuloI/Practica3/pequeños
+CUIDADO EN ESTE CON ~ PORQUE PONE DESDE DIRECTORIO PERSONAL
+
+EJERCICIO 13
+laura.mata@polifemo:/$ cd /home/laura.mata/ModuloI/Practica3
+
+EJERCICIO 14
+laura.mata@polifemo:~/ModuloI/Practica3$ id -un > minfo
+	- `id` muestra información de tu usuario
+	- `-u` → solo el ID de usuario (en lugar de todo)
+	- `-n` → muestra el **nombre** en lugar del número
+	- `>` → crea el fichero minfo y escribe ahí el resultado
+
+laura.mata@polifemo:~/ModuloI/Practica3$ tty >> minfo
+	- `tty` muestra el terminal que estás usando
+	- `>>` → añade al final de minfo sin borrar lo anterior
+
+laura.mata@polifemo:~/ModuloI/Practica3$ id -gn >> minfo
+	- `-g` → solo el ID de grupo (en lugar de todo)
+	- `-n` → muestra el **nombre** en lugar del número
+	- `>>` → añade al final de minfo
+laura.mata@polifemo:~/ModuloI/Practica3$ more minfo
+laura.mata
+/dev/pts/0
+users
+	
+EJERCICIO 15
+laura.mata@polifemo:/$ find /etc -type f -mtime +100 2>/dev/null
+
+EJERCICIO 16
+laura.mata@polifemo:/$ find /etc -type f -mtime +100 2>/home/laura.mata/ModuloI/Practica3/err
+
+EJERCICIO 17
+laura.mata@polifemo:/$ find /var -name "cr*" &> /home/laura.mata/ModuloI/Practica3/crons
+
+EJERCICIO 18
+laura.mata@polifemo:/$ find ~ -type d | wc -l
+25
+
+EJERCICIO 19
+laura.mata@polifemo:/$ who | awk '{print $1}' | sort -r > /home/laura.mata/ModuloI/Practica3/usersort
+
+EJERCICIO 20
+laura.mata@polifemo:/$ more $(find ~ -type f -name "[fs]*")
+
+EJERCICIO 21
+laura.mata@polifemo:/$ cp $(find /home/laura.mata/ModuloI -type f -atime +2) /home/laura.mata/ModuloI/Practica3/mas2
+
+EJERCICIO 22
+laura.mata@polifemo:/$ echo "Practica 3: Manejo de Shell... Finalizada"
+
+EJERCICIO 23
+laura.mata@polifemo:/$ exit
+

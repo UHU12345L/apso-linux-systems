@@ -1,0 +1,109 @@
+newer en el find
+grep: usar -i para que no distinga mayus de minusculas 
+grep para ver donde estan ciertas letras o palabras en los ficheros?
+tamaño bytes fichero: wc -c fichero Solo los bytes del ficherols -l ficheroListado largo, el 5º campo es el tamaño en bytes
+SABER MOSTRAR FECHAS Y HORAS POR PANTALLA CON %, SABER LAS LETRAS DE CADA UNO
+
+-o en el sort es enviar resultado al archivo cuando usas sort
+
+who -q muestra nombres y numero de sesiones abiertas, no es lo mismo que who -a
+
+EJERCICIO 1
+laura.mata@polifemo:~$ mkdir -p prac2/prac21/tmp1 prac2/prac22 prac2/prac23/tmp2
+
+EJERCICIO 2
+laura.mata@polifemo:~/prac2$ cp /home/so/velez/MI/f1.txt /home/so/velez/MI/f2.txt .
+
+EJERCICIO 3
+laura.mata@polifemo:~/prac2$ chmod og-rw .
+
+EJERCICIO 4
+laura.mata@polifemo:~/prac2$ chmod 740 f1.txt f2.txt
+
+EJERCICIO 5
+laura.mata@polifemo:~$ cd /home/laura.mata/prac2/prac21
+laura.mata@polifemo:~/prac2/prac21$ cp ../f1.txt ../f2.txt tmp1
+laura.mata@polifemo:~/prac2/prac21$ mv tmp1/f1.txt tmp1/f21.txt
+
+EJERCICIO 6
+laura.mata@polifemo:~/prac2/prac21$ mv tmp1/f2.txt ../prac23/tmp2/f23.txt
+
+EJERCICIO 7
+laura.mata@polifemo:~/prac2/prac23/tmp2$ find /home/laura.mata -type d -name "?[rRtT]*[!0-9][0-9]"
+
+EJERCICIO 8
+laura.mata@polifemo:~/prac2/prac23/tmp2$ find /home/laura.mata ! -type d -newer /home/laura.mata/prac1/solp1.txt -mtime -3
+
+EJERCICIO 9
+laura.mata@polifemo:~/prac2/prac23/tmp2$ grep -i "llama" ../../f1.txt ../../f2.txt
+
+EJERCICIO 10
+laura.mata@polifemo:~/prac2/prac23/tmp2$ wc -c /home/laura.mata/prac2/prac21/tmp1/f21.txt
+1499 /home/laura.mata/prac2/prac21/tmp1/f21.txt
+
+laura.mata@polifemo:~/prac2/prac23/tmp2$ ls -l /home/laura.mata/prac2/prac21/tmp1/f21.txt
+-rwxr----- 1 laura.mata users 1499 mar  4 13:47 /home/laura.mata/prac2/prac21/tmp1/f21.txt
+
+EJERCICIO 11
+laura.mata@polifemo:~/prac2/prac23/tmp2$ cal 7 1993
+
+EJERCICIO 12
+laura.mata@polifemo:~$ date +"Bienvenido. Son las %H horas y %M minutos del %A %e de %B. Ha sido un placer"
+Bienvenido. Son las 14 horas y 12 minutos del miércoles  4 de marzo. Ha sido un placer
+
+EJERCICIO 13
+laura.mata@polifemo:~$ sort /home/so/velez/MI/usuarios04-05.txt -o prac2/prac22/usu.orden.pabajo
+
+laura.mata@polifemo:~$ sort -r /home/so/velez/MI/usuarios04-05.txt -o prac2/prac22/usu.orden.parriba
+
+EJERCICIO 14
+laura.mata@polifemo:~$ more prac2/f1.txt
+laura.mata@polifemo:~$ tail -2 /home/so/velez/MI/solf1.txt
+
+EJERCICIO 15
+MAL PRQUE CUENTA TILDES:laura.mata@polifemo:~/prac2$ wc -m /home/laura.mata/prac2/prac23/tmp2/f23.txt
+8384 /home/laura.mata/prac2/prac23/tmp2/f23.txt
+
+laura.mata@polifemo:~/prac2$ wc -c /home/laura.mata/prac2/prac23/tmp2/f23.txt
+8457 /home/laura.mata/prac2/prac23/tmp2/f23.txt
+
+EJERCICIO 16
+laura.mata@polifemo:~/prac2$ ln /home/laura.mata/prac1/solp1.txt solucionprac1
+
+EJERCICIO 17
+laura.mata@polifemo:~/prac2$ ln -s prac23/tmp2 temporal
+
+EJERCICIO 18
+laura.mata@polifemo:~/prac2$ file solucionprac1 temporal
+solucionprac1: ASCII text, with CRLF, LF line terminators
+temporal:      symbolic link to prac23/tmp2
+
+EJERCICIO 19
+laura.mata@polifemo:~/prac2$ who -q
+
+EJERCICIO 20
+laura.mata@polifemo:~/prac2$ ps -a
+  PID TTY          TIME CMD
+17733 pts/8    00:00:00 nano
+34114 pts/1    00:00:00 joe
+34156 pts/9    00:00:00 ps
+44759 pts/10   00:00:00 joe
+laura.mata@polifemo:~/prac2$ ps -s
+  UID   PID          PENDING          BLOCKED          IGNORED           CAUGHT STAT TTY        TIME COMMAND
+ 1109 17695 0000000000000000 0000000000010000 0000000000380004 000000004b817efb Ss   pts/9      0:00 -bash
+ 1109 33966 0000000000000000 0000000000010000 0000000000380004 000000004b817efb Ss   pts/1      0:00 -bash
+ 1109 34114 0000000000000000 0000000000000000 0000000000001002 0000000008006021 S+   pts/1      0:00 joe inservible
+ 1109 34197 0000000000000000 0000000000000000 0000000000000000 00000001f3d1fef9 R+   pts/9      0:00 ps -s
+ 
+pid: 34114
+laura.mata@polifemo:~/prac2$ kill -9 34114
+
+EJERCICIO 21
+laura.mata@polifemo:~/prac2$ write velez
+write: velez is not logged in
+<escribo el mensaje>
+^d
+EJERCICIO 22
+no lo hago porque no hice el solp2.txt
+laura.mata@polifemo:~/prac2$ chmod a-x,o-rw solp2.txt
+

@@ -1,0 +1,222 @@
+SCRIPTS
+guion o script es un archivo q va a contener ordenes de la shell sin intervencion del usuario. cada linea tiene una orden
+lo mismo que .bat
+mirar apuntes para enterder trabajo con comillas y otros caracteres
+
+"" '' : una sola unidad, elimina espacios. en fila de numeros en teclado
+	- "" no elimina significado caracter especial
+	- '' elimina significado caracter especial
+
+`` : sustitucion igual que $(sustitucion). esta con ^ en teclado
+
+\: quita significado a caracter especial que pongas detrás. esta con ª en teclado
+
+file me dice de que tipo es algo (un archivo o un ainstruccion) aunque yo le haya cambiado la extension al archivo
+	ej: laura.mata@polifemo:~$ file /bin/ls
+	laura.mata@polifemo:~$ file file1.txt
+file1.txt: UTF-8 Unicode text
+
+decir que script es archivo especial (para que lo detecte el file): añadir cabecera #!ruta_a_la_shell_con_la_que_ejecuto
+ej: #!/bin/bash
+	- ahora al hacer file dice que es shell script y al abrirlo hay colorines (depende de como abras el archivo)
+joe cuando modifica un archivo guarda el anterior en otro nuevo ~mismo_nombre
+
+ejecutar guion: poner su ruta 
+saber si variable existe: set | grep nombre_variable
+
+grep -rl "cadena" directorio busca ficheros que contengan la cadena:
+
+-r = recursivo, entra en subdirectorios
+-l = list, muestra solo el nombre del fichero (no las líneas donde aparece)
+
+
+decir nom_usuario: whoami, id -nu, echo $USER
+
+alias dentro de guion no funcionan 
+
+variables dentro de un guion: si las he creado yo no me las muestra, su es $USER o $PATH si lo muestra porque algunas variables tienen la marca exportable (x) y otras no
+	- comprobar: ejecutar export y si sale como declare -x es exportable
+	- exportar variable: export nombre_variable
+	- variables que me creo en guion no las tengo en mi bash, y no las puedo exportar de guion a bash. todo lo que cambie en guion desaparece y no aparece en bash a no ser que no cree un nuevo contexto sino ejecutar guion dentro de bash lo ejecuto en modo source (ordenes de guion se ejecutan en mismo contexto de bash, no se crea nuevo entorno): pongo source ruta_del_guion y si por ejemplo tengo exit en el script me salgo de polifemo en lugar de dejar de escribir lo que tengo en el script (que tambien se deja de escribir) y si tengo una variable en script esta en los dos sitios
+	- ASEGURARME DE QUE GUIONES TIENEN PERMISO DE EJECUCION
+	
+a un guion se le pueden pasar parametros:
+	- todo lo que ponga detras de parametro al ejecuarlo y todo lo que va entre comillas se considera una unidad
+	- ~# me dice numero parametros que se han pasado
+	- usar parametros dentro de guion: cada parametro es una variable con el numero de su posicion ($1, $2...), todos los parametros: $*, nombre del guion: $0 (si lo ejecuto en modo source es -bash)
+	
+que usuario pueda introducir valores en un guion: read variable_donde_guardar (como cin en c++)
+
+procesos del usuarios: ps -u laura.mata
+
+$? contiene el código de salida del último comando ejecutado.
+
+EJERCICIO 1
+laura.mata@polifemo:~$ echo "Practica 5: Manejo de Scripts (I)-Inicio..."
+
+EJERCICIO 2
+laura.mata@polifemo:~$ cd ModuloI
+laura.mata@polifemo:~/ModuloI$ mkdir Practica5
+
+EJERCICIO 3
+CUIDADO MAYUSCULAS AL CREAR VARIABLE
+laura.mata@polifemo:~/ModuloI$ YO="Laura Mata Muffak"
+
+EJERCICIO 4
+ACUERDATE DE VOLVER A HACER YO SI HAS CERRADO SESION
+laura.mata@polifemo:~$ joe ~/ModuloI/Practica5/saludos.sh
+#!/bin/bash
+date +"%H:%M:%S"
+echo "Saludos $YO"
+ps -u laura.mata
+ctrl+k q
+
+laura.mata@polifemo:~$ ~/ModuloI/Practica5/saludos.sh
+-bash: /home/laura.mata/ModuloI/Practica5/saludos.sh: Permission denied
+dar permisos de ejecucion:
+laura.mata@polifemo:~$ chmod u+x ~/ModuloI/Practica5/saludos.sh
+
+EJERCICIO 5
+laura.mata@polifemo:~$ ~/ModuloI/Practica5/saludos.sh
+08:54:51
+Saludos 
+  PID TTY          TIME CMD
+59678 ?        00:00:00 systemd
+59679 ?        00:00:00 (sd-pam)
+59756 ?        00:00:00 sshd
+59758 pts/1    00:00:00 bash
+61027 pts/1    00:00:00 saludos.sh
+61029 pts/1    00:00:00 ps
+
+laura.mata@polifemo:~$ export YO="Laura Mata Muffak"
+
+laura.mata@polifemo:~$ ~/ModuloI/Practica5/saludos.sh
+08:56:18
+Saludos Laura Mata Muffak
+  PID TTY          TIME CMD
+59678 ?        00:00:00 systemd
+59679 ?        00:00:00 (sd-pam)
+59756 ?        00:00:00 sshd
+59758 pts/1    00:00:00 bash
+61240 pts/1    00:00:00 saludos.sh
+61242 pts/1    00:00:00 ps
+
+EJERCICIO 6
+laura.mata@polifemo:~$ joe ~/ModuloI/Practica5/contador.sh
+#!/bin/bash
+echo "Al script $0 se le han pasado $# parámetros"
+
+echo "Parametro 1: $1, Parametro 2: $2"
+
+echo "En el directorio $1 hay $(grep -rl "$2" "$1" |wc -l) fi
+
+echo "fin script"
+
+laura.mata@polifemo:~$ chmod u+x ~/ModuloI/Practica5/contador.sh
+
+
+laura.mata@polifemo:~$ ~/ModuloI/Practica5/contador.sh ~/ModuloI/Practica3/infinito "hola"
+Al script /home/laura.mata/ModuloI/Practica5/contador.sh se le han pasado 2 parámetros
+Parametro 1: /home/laura.mata/ModuloI/Practica3/infinito, Parametro 2: hola
+En el directorio /home/laura.mata/ModuloI/Practica3/infinito hay 0 ficheros que contienen la cadena hola
+fin script
+
+EJERCICIO 7
+laura.mata@polifemo:~$ man sleep
+
+EJERCICIO 8
+laura.mata@polifemo:~$ joe ~/ModuloI/Practica5/personal.sh
+#!/bin/bash
+echo "introduzca su edad:"
+read EDAD
+
+alias ocultos='find -type f -name ".*"'
+sleep 1
+echo ' "Fin del script"'
+
+laura.mata@polifemo:~$ chmod u+x ~/ModuloI/Practica5/personal.sh
+
+EJERCICIO 9
+laura.mata@polifemo:~$ source ~/ModuloI/Practica5/personal.sh 
+
+EJERCICIO 10
+laura.mata@polifemo:~$ ocultos
+
+EJERCICIO 11
+laura.mata@polifemo:~$ joe ~/ModuloI/Practica5/salida.sh
+
+#!/bin/bash
+echo "El script se cerrará en unos segundos con código de err
+
+sleep 5
+
+exit 15
+
+laura.mata@polifemo:~$ chmod u+x ~/ModuloI/Practica5/salida.sh
+
+EJERCICIO 12
+laura.mata@polifemo:~$ ~/ModuloI/Practica5/salida.sh
+El script se cerrará en unos segundos con código de error de salida 15
+laura.mata@polifemo:~$ echo $?
+15
+
+EJERCICIO 13
+laura.mata@polifemo:~$ joe ~/ModuloI/Practica5/padre.sh
+#!/bin/bash
+
+echo "Proceso padre (inicio)..."
+export V1=20
+echo "V1=$V1"
+ps -u laura.mata
+~/ModuloI/Practica5/hijo.sh
+echo "V1=$V1"
+echo "Proceso padre (fin)..."
+
+laura.mata@polifemo:~$ joe ~/ModuloI/Practica5/hijo.sh
+#!/bin/bash
+
+echo "Proceso hijo(inicio)..."
+echo "V1=$V1"
+V1=100
+echo "V1=$V1"
+ps -u laura.mata
+echo "Proceso hijo (fin)..."
+
+laura.mata@polifemo:~$ chmod u+x ~/ModuloI/Practica5/padre.sh 
+laura.mata@polifemo:~$ chmod u+x ~/ModuloI/Practica5/hijo.sh
+
+EJERCICIO 14
+laura.mata@polifemo:~$  ~/ModuloI/Practica5/padre.sh
+Proceso padre (inicio)...
+V1=20
+  PID TTY          TIME CMD
+ 2081 pts/1    00:00:00 padre.sh
+ 2082 pts/1    00:00:00 ps
+59678 ?        00:00:00 systemd
+59679 ?        00:00:00 (sd-pam)
+59756 ?        00:00:00 sshd
+59758 pts/1    00:00:00 bash
+Proceso hijo(inicio)...
+V1=20
+V1=100
+  PID TTY          TIME CMD
+ 2081 pts/1    00:00:00 padre.sh
+ 2083 pts/1    00:00:00 hijo.sh
+ 2084 pts/1    00:00:00 ps
+59678 ?        00:00:00 systemd
+59679 ?        00:00:00 (sd-pam)
+59756 ?        00:00:00 sshd
+59758 pts/1    00:00:00 bash
+Proceso hijo (fin)...
+V1=20
+Proceso padre (fin)...
+
+hijo recibe cambio de padre pero padre no recibe cambio de hijo
+
+EJERCICIO 15
+laura.mata@polifemo:~/ModuloI$ echo "Practica 5: Manejo de Scripts (I)-Finalizada..."
+
+EJERCICIO 16
+laura.mata@polifemo:~$ exit
+
+

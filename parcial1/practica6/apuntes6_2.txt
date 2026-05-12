@@ -1,0 +1,317 @@
+MIRAR APUNTES
+SABER TODOS LOS $ COMO $# PARA SABER CANTIDAD DE PARAMETROS PASADOS, O $1 EL PRIMERO, $2 EL SEGUNDO...
+
+ACORDARME DE HACER SIEMPRE CHMOD A+X, NO U+X, PORQUE TENGO QUE DAR PERMISOS DE EJECUCION A TODOS PARA QUE PROFESOR PUEDA CORREGIR
+
+finf con -maxdepth para hacer la busqueda a un nivel, asi si estas buscando no te busca en profundidad
+
+PARA EXAMEN: EL GUIEN TIENE QUE TENER PERMISO DE EJECUCION AUNQUE YO LO HAGA EN MODO SOURCE Y NO LO NECESITE, TENGO QUE ENTREGARLO CON LOS PERMISOS
+
+chmod u+rx guiones tienes que darme permiso de ejecucion y lectura
+chmod a+x guiones
+
+GUION COMO SI FUERA CUALQUIER LENGUAJE DE PROGRAMACION
+Cuidado con los espacios
+-Aritmeticas
+-Condicionales
+
+Secuencia de ordenes:
+palabras reservadas (if, then...) deben ir al comienzo de una linea, igual que instrucciones, salvo que las concatene con ; (indica "nueva orden")
+
+Expresiones aritmeticas:
+- sumar/restar/multiplicar(\*)/dividir (/entera) /modulo (%me da el resto)/comparadores/OR/AND/lenght
+- usan expr para que me devuelva resultado de ejecutar operacion aritmetica
+- operandos y operadores deben ir con espacio
+	- ej: NO 5+3, SI 5 + 3
+	- ej: NO expr 5 * 3 expr: syntax error
+		SI expr 5 \* 3
+		
+- Asignarlas a una variable: NO V1="expr 5 \* 3" SI: v1=$(expr 5 \* 3) o v1=$(( 5 \* 3)) CUIDADO CON EL ESPACIO ENTRE = Y $
+
+Expresiones condicionales:
+- devuelven verdadero o falso comparacion o comprobación sobre un fichero
+- usan test para devolver verdadero/falso
+- le less equal.... MIRAR MAN TEST para todo esto
+- expresion logica en test para usarlo: test expresion_logica o [ expresion_logica ] o [[ expresion_logica ]] la evaluacion numerica no se hace con las ordenes del test sino con las de expr
+
+PUEDO HACER LO MISMO EN ALGUNOS CASOS CON TEST Y EXPR COMO GREATER THAN. CUIDADO CON CUANDO SE PONE GT O > Y TODO ESO
+
+Estructuras de control:
+if condicion
+then
+	comandos
+elif condicion
+then
+	comandos
+else
+	comandos
+fi
+
+case expresion in
+	valor1) comandos1
+		comandos1;; doble ; es break
+	valor2) comandos2
+		comandos2;;
+	*) es ninguna de las anteriores, si llega aqui es que ninguna de las anteriores es cierta
+esac
+
+for variable in conjunto
+do
+	comandos
+done
+
+tambien sirve: ((for I=0; I<10;I++))
+
+me creo variable dentro para saber que iteracion es y la incremento con operacion aritmetica.
+N=$(($N+1))
+
+while condicion
+do
+	comandos
+done
+
+ejemplo: comparar case $1 in $CONECTADOS para saber si el parametro esta en CONECTADOS que seria CONECTADOS=$(who|grep $1)
+
+
+EJERCICIO 1
+laura.mata@polifemo:~$ echo "Practica 6: Scripts (Estructuras de Control)-Inicio..."
+
+EJERCICIO 2
+laura.mata@polifemo:~$ cd ModuloI
+laura.mata@polifemo:~/ModuloI$ mkdir Practica6
+laura.mata@polifemo:~/ModuloI$ cd Practica6
+
+EJERCICIO 3
+laura.mata@polifemo:~$ cd ModuloI/Practica6
+laura.mata@polifemo:~/ModuloI/Practica6$ joe miron
+
+#!/bin/bash
+if [ $# -eq 0 ]
+then
+    echo "Error: se necesita un parametro"
+    exit 1
+elif [ -d $1 ]
+then
+    ls -la $1 2>/dev/null
+elif [ -L $1 ]
+then
+    echo "Enlace a: $(readlink $1)"
+    cat $1
+elif [ -f $1 ]
+then
+    more $1
+else
+    echo "Error: $1 no es fichero, enlace ni directorio"
+fi
+
+laura.mata@polifemo:~/ModuloI/Practica6$ chmod u+x miron
+
+EJERCICIO 4
+laura.mata@polifemo:~/ModuloI$ cd Practica6
+laura.mata@polifemo:~/ModuloI/Practica6$ joe nprimeros.sh
+
+#!/bin/bash
+
+if [ ! -d $1 ]
+then
+        echo "Error no es un directorio"
+        exit 1
+
+else
+        i=1
+
+        for f in $(ls $1) 
+        do 
+                if [ $i -gt $2 ]
+                then
+                        break
+                fi
+                echo "El nombre del fichero $i es $f"  
+                i=$((i+1))
+        done
+fi
+
+laura.mata@polifemo:~/ModuloI/Practica6$ chmod a+x nprimeros.sh
+
+EJERCICIO 5
+laura.mata@polifemo:~/ModuloI/Practica6$ mkdir largos
+laura.mata@polifemo:~/ModuloI/Practica6$ mkdir cortos
+
+EJERCICIO 6
+laura.mata@polifemo:~/ModuloI/Practica6$ joe selector.sh
+
+#!/bin/bash
+
+for param in $*
+        if [ -f ~/$param ] || [ -L ~/$param ]
+        then
+                case $param in
+                        ??????*) cp ~/$param ~/ModuloI/Pra
+                        *) cp ~/$param ~/ModuloI/Practica6
+                esac
+done
+
+laura.mata@polifemo:~/ModuloI/Practica6$ chmod a+x selector.sh
+
+EJERCICIO 7
+laura.mata@polifemo:~/ModuloI/Practica6$ joe replica.sh
+
+#!/bin/bash
+
+if [ $# -eq 0 ] 
+then 
+        echo "Se debe introducir un parametro"
+        exit 1
+fi
+
+echo "Introduzca un numero de 2 a 9"
+read N
+ 
+if [  $N -gt 9 ]
+        then
+                echo "Debe ser menor a 10"
+                N=9
+ 
+        elif [  $N -lt 2 ]
+                then
+                        echo "Debe ser mayor a 2"
+                        N=2
+fi
+
+RUTA=$1
+i=1
+while [ $i -le $N ]
+do
+        mkdir -p $RUTA
+        RUTA=$RUTA/$1
+        i=$((i+1))
+done
+
+laura.mata@polifemo:~/ModuloI/Practica6$ chmod a+x replica.sh
+
+EJERCICIO 8
+laura.mata@polifemo:~/ModuloI/Practica6$ joe verdire.sh
+
+#!/bin/bash
+
+if [ -d $1 ]
+then
+        DIR=$1
+
+elif [ $# -eq 0 ]
+then    
+        DIR=$PWD
+else
+        echo "Error, no directorio valido"
+        exit 1 
+fi
+
+while true
+do
+        ls $DIR
+        sleep 1
+done
+
+laura.mata@polifemo:~/ModuloI/Practica6$ chmod a+x verdire.sh
+
+EJERCICIO 9
+laura.mata@polifemo:~/ModuloI/Practica6$ joe reubicadoSelectivo.sh
+
+#!/bin/bash
+
+if [ ! $# -eq 2 ]
+then 
+        echo "Numero de parametros incorrecto, se esperaba
+        exit 11
+fi
+
+if [ ! -d $1 ] || [ ! -d $2 ]
+then
+        echo "Los parametros deben ser directorios validos
+        exit 21
+fi
+
+echo "Introduce un caracter o numero "
+
+read CHAR
+MOVIDOS=0
+for f in $(find $1 -maxdepth 1 -type f -name "$CHAR*")
+do
+    echo "Fichero: $(basename $f)"
+    tail -3 $f
+    echo "¿Mover? (s/n):"
+    read RESP
+    case $RESP in
+        s*) mv $f $2; MOVIDOS=$((MOVIDOS+1)) ;;
+    esac
+done
+echo "Ficheros movidos: $MOVIDOS"
+
+laura.mata@polifemo:~/ModuloI/Practica6$ chmod a+x reubicadoSelectivo.sh
+
+EJERCICIO 10
+laura.mata@polifemo:~/ModuloI/Practica6$ joe controlBucle.sh
+
+#!/bin/bash
+caso=$1
+
+if [ "$caso" = "for" ]
+then
+    for i in 1 2 3 4 5 6 7 8 9 10
+    do
+        if [ $i -eq 9 ]
+        then
+            break
+        fi
+        if [ $i -eq 6 ]
+        then
+            continue
+        fi
+        echo $i
+    done
+
+elif [ "$caso" = "while" ]
+then
+    i=1
+    while [ $i -le 10 ]
+    do
+        if [ $i -eq 9 ]
+        then
+            break
+        fi
+        if [ $i -eq 6 ]
+        then
+            i=$((i+1))
+            continue
+        fi
+        echo $i
+        i=$((i+1))
+    done
+
+elif [ "$caso" = "until" ]
+then
+    i=1
+    until [ $i -gt 10 ]
+    do
+        if [ $i -eq 9 ]
+        then
+            break
+        fi
+        if [ $i -eq 6 ]
+        then
+            i=$((i+1))
+            continue
+        fi
+        echo $i
+        i=$((i+1))
+    done
+fi
+
+laura.mata@polifemo:~/ModuloI/Practica6$ chmod a+x controlBucle.sh
+
+EJERCICIO 11
+laura.mata@polifemo:~/ModuloI/Practica6$ echo "Practica 6: Scripts (Estructuras de Control)... Finalizada"
+
+EJERCICIO 12
+laura.mata@polifemo:~/ModuloI/Practica6$ exit
+

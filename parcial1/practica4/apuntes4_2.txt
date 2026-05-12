@@ -1,0 +1,172 @@
+variables, alias y opciones se borran cuando salgo y vuelvo a entrar. 
+CON LOGIN: salvo que haga un cambio en el fichero de inicializacion en /etc/profile (ficheros configuracion del sistema) en .profile (fichero oculto que contiene lo de inicializar)
+	- Modificar .profile: joe ~/.profile y despues ctrl+k, soltar, x
+	- Ver mensaje de bienvenida: laura.mata@polifemo:~$ . ~/.profile
+
+CON SHELL INTERACTIVO (ya estoy loggeado y vuelvo a arrancar un shell): no tiene el mismo profile?, los ficheros son el /etc/bash.bashrc puedo modificar .bash rc (es como .profile, pero para cuando enciendo otro bash sin loggearme, puedo modificarlo tambien) 
+
+lo que quiero que ocurra cuando me vaya: bash_logout
+saber lo que he hecho durante la sesion more bash_history
+
+VARIABLES
+crear una variable que contenga ...: nombre variable=...
+eliminar variable: unset
+variables suelve estar en mayusculas, $ delante me muestra su contenido
+	echo $SHELL, echo $USER, echo $PWD, echo $HOME, echo $PATH, echo $whoami (identificador de usuario)
+
+set: visualizar el valor de variables
+Saber todas las variables: set | more
+
+laura.mata@polifemo:/home/laura.mata$ echo soy $USER en $HOSTNAME
+soy laura.mata en polifemo
+
+PATH: rutas abolutas a cualquier directorio
+
+PATH=$PATH:. para no tener que escribir ./ cada vez que escribo una ruta (no lo voy a hacer para practicar bien para el examen, que no voy a tener eso)
+
+SHELL
+shell es el programa que me permite interactuar con el sistema. exit es abandonar conexion
+	- bash, ksh, csh, sh
+	
+sudo apt install ksh si no tuviera ksh, abrir ejecutando ksh
+
+opciones del shell: set -o para verlas
+	- opcion verbose: para shell mas intereactivo y me muestre que va a hacer (lo que yo he escrito) (-v)
+	- opcion xtrace: como verbose pero con lo que realmente se va a ejecutar, no con lo que yo escribo(-x)
+	- opcion noglob: deshabilita construcciones globales como patrones de nombre (*, [], ?) (-f)
+	- encender: set -v (enciende la opcion verbose)
+	- encender: set -o verbose (si no me se abreviacion)
+	- apagar: set +v (apaga la opcion verbose)
+	- apagar: set  +o verbose (si no me se abreviacion)
+	- opcion xtrace
+
+shopt: shell options (como shell -o), funciona como el shell, me da la lista de opciones tambien, no funciona con +o y -o, sino con -u (apaga) -s (enciende)
+
+ALIAS
+alias: ponerle nombre a algo que ya tiene nombre, llamar ordenes de otra manera: alias nuevo_nombre= 'orden_cambiar_nombre'
+	ejemplo: alias ultimos='find ~ -type f -mmin -120'
+	
+saber los alias que tengo: ejecutar alias
+borrar alias: unalias nombre_alias
+
+OTROS
+archivos que empiezan por . no aparecen con ls -l, pero son archivos normales que puedo hacer todo con ellos, pero si aparecen con ls -la
+
+EJERCICIO 1
+laura.mata@polifemo:~$ echo "Practica 4: Manejo de Shell - Inicio..."
+
+EJERCICIO 2
+laura.mata@polifemo:~$ mkdir -p ModuloI/Practica4/temp
+
+EJERCICIO 3
+laura.mata@polifemo:~$ set | more
+
+EJERCICIO 4
+laura.mata@polifemo:~$ ksh
+no funciona tabulacion
+~ [1]$ tabulador me devuelve:    1) 2d
+   2) autoload
+   3) cd
+   4) command
+   5) compound
+   6) cp
+   7) fc
+   8) float
+   9) functions
+  10) grep
+
+
+EJERCICIO 5
+laura.mata@polifemo:~$ sh
+no funciona tabulacion
+
+EJERCICIO 6
+$ exit		
+
+EJERCICIO 7
+laura.mata@polifemo:~$ set -x
+
+EJERCICIO 8
+laura.mata@polifemo:~$ cp $(find / -name "rmt*" -type f 2>/dev/null) ModuloI/Practica4/temp
+++ find / -name 'rmt*' -type f
++ cp /usr/share/man/man8/rmt-tar.8.gz /usr/sbin/rmt-tar /etc/rmt /var/lib/dpkg/alternatives/rmt /home/julio.carrasco1/ModuloI/Practica4/temp/rmt-tar /home/julio.carrasco1/ModuloI/Practica4/temp/rmt-tar.8.gz /home/julio.carrasco1/ModuloI/Practica4/temp/rmt /snap/core/17272/etc/rmt /snap/core/17272/usr/sbin/rmt-tar /snap/core/17247/etc/rmt /snap/core/17247/usr/sbin/rmt-tar ModuloI/Practica4/temp
+cp: will not overwrite just-created 'ModuloI/Practica4/temp/rmt' with '/var/lib/dpkg/alternatives/rmt'
+cp: will not overwrite just-created 'ModuloI/Practica4/temp/rmt-tar' with '/home/julio.carrasco1/ModuloI/Practica4/temp/rmt-tar'
+cp: will not overwrite just-created 'ModuloI/Practica4/temp/rmt-tar.8.gz' with '/home/julio.carrasco1/ModuloI/Practica4/temp/rmt-tar.8.gz'
+cp: will not overwrite just-created 'ModuloI/Practica4/temp/rmt' with '/home/julio.carrasco1/ModuloI/Practica4/temp/rmt'
+cp: will not overwrite just-created 'ModuloI/Practica4/temp/rmt' with '/snap/core/17272/etc/rmt'
+cp: will not overwrite just-created 'ModuloI/Practica4/temp/rmt-tar' with '/snap/core/17272/usr/sbin/rmt-tar'
+cp: will not overwrite just-created 'ModuloI/Practica4/temp/rmt' with '/snap/core/17247/etc/rmt'
+cp: will not overwrite just-created 'ModuloI/Practica4/temp/rmt-tar' with '/snap/core/17247/usr/sbin/rmt-tar'
+
+EJERCICIO 9
+laura.mata@polifemo:~$ set +x
+
+EJERCICIO 10
+laura.mata@polifemo:~$ P4=/home/laura.mata/ModuloI/Practica4
+
+EJERCICIO 11
+laura.mata@polifemo:~$ cd P4
+-bash: cd: P4: No such file or directory
+laura.mata@polifemo:~$ cd $P4
+
+EJERCICIO 12
+laura.mata@polifemo:~/ModuloI/Practica4$ man echo
+
+EJERCICIO 13
+laura.mata@polifemo:~/ModuloI/Practica4$ echo "El directorio de trabajo actual es $PWD"
+
+EJERCICIO 14
+laura.mata@polifemo:~/ModuloI/Practica4$ unset HOME
+
+EJERCICIO 15
+laura.mata@polifemo:~/ModuloI/Practica4$ unset HOME
+laura.mata@polifemo:/home/laura.mata/ModuloI/Practica4$ cd ~
+laura.mata@polifemo:/home/laura.mata$ 
+
+El prompt ya no muestra ~ sino la ruta absoluta completa ✓
+cd sin argumentos puede fallar o comportarse distinto sin HOME
+cd ~ puede seguir funcionando dependiendo de la versión de bash
+Que al haber eliminado dicha variable, ya no se puede mover a
+es directorio y el prompt, al no existir la variable HOME,
+saldría la ruta absoluta hasta el directorio personal
+
+EJERCICIO 16
+laura.mata@polifemo:/home/laura.mata$ alias | sort -r > ModuloI/Practica4/losalias
+
+EJERCICIO 17
+CUIDADO CON COMILLAS: laura.mata@polifemo:~$ alias fecha='date +"%d del %m de %Y"'
+
+EJERCICIO 18
+laura.mata@polifemo:/home/laura.mata$ HOME=/home/laura.mata
+
+EJERCICIO 19
+laura.mata@polifemo:/$ alias p4='cd /home/laura.mata/ModuloI/Practica4'
+
+EJERCICIO 20
+laura.mata@polifemo:/$ cd /home/laura.mata/ModuloI/Practica2
+laura.mata@polifemo:~/ModuloI/Practica2$ p4
+
+EJERCICIO 21
+laura.mata@polifemo:~/ModuloI/Practica4$ echo $PS1
+\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$
+
+laura.mata@polifemo:~/ModuloI/Practica4$ PS1='\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$'
+
+EJERCICIO 22
+laura.mata:~/ModuloI/Practica4$PATH=$PATH:/home/laura.mata
+
+EJERCICIO 23
+laura.mata@polifemo:~$ man whoami
+laura.mata@polifemo:~$ joe ~/.profile
+en .profile: echo "$(whoami), bienvenida!"
+
+EJERCICIO 24
+laura.mata@polifemo:~$ unalias p4
+
+EJERCICIO 25
+laura.mata@polifemo:~$ echo "Practica : Manejo de Shell... Finalizada"
+
+EJERCICIO 26
+laura.mata@polifemo:~$ exit
+

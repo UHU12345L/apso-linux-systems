@@ -1,0 +1,610 @@
+RESUMEN - Configuración y acceso a Polifemo
+===========================================
+Asignatura: Administración y Prácticas de Sistemas Operativos (A.P.S.O.)
+Práctica 1.1 - Manejo de la Shell (I)
+
+
+1. QUÉ ES POLIFEMO
+------------------
+Polifemo es el servidor Linux de la Universidad de Huelva al que nos conectamos
+de forma remota para hacer las prácticas de la asignatura.
+- IP del servidor: 172.17.21.248
+- Puerto: 22 (SSH)
+- Sistema operativo del servidor: Ubuntu 18.04.6 LTS
+
+
+2. REQUISITOS PREVIOS
+---------------------
+- Si estás en la universidad (red/wifi del campus): conexión directa, sin VPN.
+- Si estás en casa: necesitas conectarte primero a la VPN de la UHU.
+
+En Ubuntu NO necesitas instalar nada extra (ni PuTTY ni CMD), el cliente SSH
+ya viene integrado de serie.
+
+
+3. CÓMO CONECTARSE A POLIFEMO DESDE UBUNTU
+-------------------------------------------
+Abre una terminal (Ctrl+Alt+T) y escribe:
+
+    ssh laura.mata@172.17.21.248
+
+- La primera vez te preguntará si confías en el servidor, escribe: yes
+- Luego te pedirá la contraseña (no se ve nada mientras escribes, es normal)
+- Credenciales de acceso:
+    Usuario:    laura.mata
+    Contraseña: la que hayas establecido con passwd
+
+Una vez dentro, el prompt cambia a:
+    laura.mata@polifemo:~$
+Esto indica que estás trabajando EN el servidor Polifemo, no en tu Ubuntu local.
+
+
+4. CAMBIAR LA CONTRASEÑA (obligatorio antes de empezar las prácticas)
+----------------------------------------------------------------------
+Una vez conectada, ejecuta:
+
+    passwd
+
+Te pedirá:
+  1. Current password (contraseña actual)
+  2. New UNIX password (contraseña nueva)
+  3. Retype new UNIX password (repites la nueva)
+
+Si sale "password updated successfully", todo correcto.
+
+
+5. CÓMO SALIR DE POLIFEMO
+--------------------------
+    exit
+
+Volverás a tu terminal de Ubuntu local.
+
+
+6. TRANSFERIR ARCHIVOS ENTRE TU UBUNTU Y POLIFEMO
+--------------------------------------------------
+Opción 1 - FileZilla (interfaz gráfica):
+  - Instala FileZilla en Ubuntu si no lo tienes: sudo apt install filezilla
+  - Conéctate con los mismos datos: sftp://172.17.21.248, usuario y contraseña
+
+Opción 2 - Gestor de archivos de Ubuntu:
+  - En la barra de direcciones escribe: sftp://laura.mata@172.17.21.248
+
+
+7. FICHEROS DE PRÁCTICAS (ficheros.zip)
+----------------------------------------
+El profesor proporcionó un fichero llamado ficheros.zip con archivos de ejemplo
+para las prácticas. Para tenerlos disponibles en Ubuntu local:
+
+    cd ~/Descargas
+    unzip ficheros.zip
+    cd ficheros/ficheros
+    ls -la
+
+Contiene ficheros de texto, ejecutables, enlaces simbólicos, archivos ocultos
+(los que empiezan por punto, como .oculto), etc.
+OJO: estos ficheros son para prácticas en tu Ubuntu local. La práctica 1.1
+se hace directamente en Polifemo, donde el fichero p1.txt ya está en el servidor
+en la ruta /home/so/velez/MI
+
+
+8. RESUMEN DE LA PRÁCTICA 1.1
+------------------------------
+La práctica consiste en aprender los comandos básicos de la shell de Linux:
+  - Navegación: cd, pwd
+  - Crear/borrar directorios: mkdir, rmdir
+  - Listar, copiar, mover, borrar ficheros: ls, cp, mv, rm
+  - Ver contenido de ficheros: cat, more, echo
+  - Editar ficheros: joe
+  - Usar rutas relativas y absolutas
+  - Construcciones globales: *, ?, []
+
+Flujo de la práctica:
+  1. Conectarse a Polifemo
+  2. Cambiar contraseña con passwd
+  3. Crear directorio prac1 en el directorio personal
+  4. Copiar p1.txt desde /home/so/velez/MI a prac1
+  5. Abrir una segunda sesión SSH (segunda terminal) para editar p1.txt con joe
+  6. Ir haciendo los ejercicios y anotando las soluciones en p1.txt
+  7. Al final guardar el fichero como solp1.txt y ejecutar chmod 700
+
+
+9. COMANDOS APRENDIDOS HASTA AHORA
+------------------------------------
+    ssh usuario@ip     → conectarse a un servidor remoto
+    passwd             → cambiar contraseña
+    exit               → salir de la sesión SSH
+    mkdir nombre       → crear un directorio
+    
+    
+MAN ES LO MAS IMPORTANTE DE LA PRACTICA, ME PUEDEN PEDIR EN EL EXAMEN UNA FORMA ESPECIFICA DE MOSTRAR LAS COSAS O COSAS ESPECIFICAS QUE MOSTRAR. ejemplos en clase: man ls, man which...
+
+dentro de man: / para buscar algo que me interese. interesante saber cosas de man para ayuda en examen. man less IMPORTANTE PARA SABER MANIPULAR EL MAN: /pattern, ?pattern....
+
+ayuda parra una orden externa: help cd
+tabulador para facilitarme la tarea: me dice lo que podria hacer empezando con lo que he escrito para completar las rutas. clear
+
+ROMPER ORDEN: ctrl+c es lo mismo que abort
+    
+CODIGO POLIFEMO:
+laura@laura-IdeaPad-Slim-3-15IRH8:~$ ssh laura.mata@172.17.21.248
+The authenticity of host '172.17.21.248 (172.17.21.248)' can't be established.
+ED25519 key fingerprint is SHA256:bqEkfDsDIJ+WZVYfWJ3zctWmk9p31FRMAkC0YUi4xpA.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '172.17.21.248' (ED25519) to the list of known hosts.
+laura.mata@172.17.21.248's password: 
+Welcome to Ubuntu 18.04.6 LTS (GNU/Linux 4.15.0-213-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+  System information as of Mon Feb 23 19:52:07 CET 2026
+
+  System load:    0.13                Processes:           219
+  Usage of /home: 28.7% of 274.70GB   Users logged in:     8
+  Memory usage:   9%                  IP address for eno2: 172.17.21.248
+  Swap usage:     0%
+
+ * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
+   just raised the bar for easy, resilient and secure K8s cluster deployment.
+
+   https://ubuntu.com/engage/secure-kubernetes-at-the-edge
+
+Expanded Security Maintenance for Infrastructure is not enabled.
+
+9 updates can be applied immediately.
+2 of these updates are standard security updates.
+To see these additional updates run: apt list --upgradable
+
+274 additional security updates can be applied with ESM Infra.
+Learn more about enabling ESM Infra service for Ubuntu 18.04 at
+https://ubuntu.com/18-04
+
+New release '20.04.6 LTS' available.
+Run 'do-release-upgrade' to upgrade to it.
+
+
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+Last login: Mon Jul  7 00:26:27 2025 from 150.214.167.251
+laura.mata@polifemo:~$ ^C
+laura.mata@polifemo:~$ passwd
+Changing password for laura.mata.
+(current) UNIX password: 
+passwd: Authentication token manipulation error
+passwd: password unchanged
+laura.mata@polifemo:~$ passwd
+Changing password for laura.mata.
+(current) UNIX password: 
+Enter new UNIX password: 
+Retype new UNIX password: 
+passwd: password updated successfully
+laura.mata@polifemo:~$ 
+
+
+PRIMER CONTACTO POLIFEMO: 
+aura.mata@polifemo:~$ pwd
+/home/laura.mata
+laura.mata@polifemo:~$ cd
+laura.mata@polifemo:~$ ls
+examples.desktop
+laura.mata@polifemo:~$ cd ..
+laura.mata@polifemo:/home$ ls
+abraham.dominguez1         josefrancisco.monclova
+adrian.centeno             joselorenzo.perez
+adrian.gomez2              joseluis.alvarez
+alejandra.barroso          josemanuel.gonzalez3
+alejandro.carrascal        josemaria.cifuentes
+alejandro.galdon           jose.ponce
+alejandrojames.hutchinson  jose.veiga
+alejandro.maciasdelpozo    josevicente.gil
+alejandro.moreno795        juanantonio.roldan
+alejandro.picon            juancarlos.alvarado
+alejandro.quintero2        juancarlos.lepe
+alejandro.santana1         juanfrancisco.huertas
+alejandro.sanz             juan.hernandez477
+alicia.castilla            juanmanuel.vazquez1
+almudena                   juanpablo.mejias
+alvaro.lopez4              juan.palop609
+alvaromanuel.martinez      juanrafael.reyes
+alvaro.marquez2            julio
+alvaro.orta639             julio.carrasco1
+amir.albahech520           kevinjhosue.quispe
+anabelen.navidad           laura.fernandez3
+andres.bustillo            laura.mata
+angel.mesa                 lost+found
+angel.toro                 luisairam.saavedra
+antonio.escalante          luis.arjona
+antoniojesus.baena         luis.torvisco
+antoniopablo.garcia        manuel.bono
+antonio.siles              manuel.cobos1
+antonio.ventura            manuelfernando.quintero
+aquota.user                manuel.jara
+carla.delgado              manueljesus.gonzalez669
+carlos.delcastillo         manuel.martin4
+carlos.gallardo1           marcos.macias
+carlos.lopez1              maria.trigo
+carlos.perez491            mario.cerezo
+carlos.salas               marta.espino
+carmen.diaz4               marta.huelva
+carmen.perez790            mercedes.nogueira
+cristian.reina             mguerrero
+cristina.cozar             miguelangel.acevedo786
+cuentas_usuarios_2025.tgz  miguelangel.cortes
+daniel.carreno             miguelangel.rodriguez2
+daniel.mairena             miguelangel.vizcaino
+david.bellido              miguel.marquez1
+david.flores2              milagrosa.rivero
+david.moreno2              mohammed.belahfid
+david.pampillon            neizan.martinez
+david.vilaplana            nicolas.fernandez1
+diego                      nicolas.lopezarenas
+diego.lorente              oscar.gavilanez
+emilian.scurtu             oscarmanuel.garcia
+eulalio.bermejo811         oskar.ivanov
+fernando.carrero           pablo.chacon
+franciscojavier.bautista   pablo.ramirez2
+franciscojavier.delmo      pablo.regidor
+francisco.ligero1          pablo.saldana
+gabriel.figueroa           paraquota
+gabriel.limon              paula.carrionhernandez
+halima.elhamidi            pedrito2
+hamza.chouki107            pedro
+hugo.doval                 pedro.abad
+hugo.faraco                pedro.delgado028
+ismael.aliano              pedroev
+ivan.balastegui            pedrosol
+izhan.estepa               placido.martin
+jacinto.paton228           ramon.cabaco
+jaime.delgado1             RESPALDOS
+javier.bauzan              ricardo.corbalan
+javier.cortines            romayssae.alaoui
+javier.hernandez2          sadieisabel.cowan
+javier.pareja              salvador.bolance
+javierprudencio.gonzalez   sandro.arias
+javier.vazquez1            santiago.moreno1
+jesus.cruz1                sauljose.carbajosa
+jesusdavid.calvente083     sebastian.contreras
+jesus.leyva                sergio.calzado
+jesus.pinto                so
+jesus.saez                 so1
+jldo                       souad.khattabi
+joaquin.mora               tareqmohamed.daraldeek
+jorgeenrique.marquez       tiagofabian.algarilla
+josealberto.avila971       tomas.lozano
+josealberto.gutierrez      ttjp01
+joseangel.leon             ubuntu-24.04.4-desktop-amd64.iso
+joseantonio.alvaro         velez
+joseantonio.cadenas        victor.borrero581
+joseantonio.davila         victormanuel.molina
+joseantonio.gonzalez1      violeta.delgado
+joseantonio.manzanera      wassim.bensghir
+jose.camero
+
+laura.mata@polifemo:/home$ ls -la
+total 6536584
+drwxr-xr-x 178 root                      root            20480 feb 23 19:53 .
+drwxr-xr-x  25 root                      root             4096 feb 19 14:03 ..
+drwxr-xr-x   2 abraham.dominguez1        users            4096 feb 17 08:53 abraham.dominguez1
+drwxr-xr-x   4 adrian.centeno            users            4096 feb 23 11:17 adrian.centeno
+drwxr-xr-x   5 adrian.gomez2             users            4096 feb 23 19:44 adrian.gomez2
+drwxr-xr-x   2 alejandra.barroso         users            4096 feb 17 08:53 alejandra.barroso
+drwxr-xr-x   2 alejandro.carrascal       users            4096 feb 17 08:53 alejandro.carrascal
+drwxr-xr-x   2 alejandro.galdon          users            4096 feb 17 08:53 alejandro.galdon
+drwxr-xr-x   2 alejandrojames.hutchinson users            4096 feb 17 08:54 alejandrojames.hutchinson
+drwxr-xr-x   2 alejandro.maciasdelpozo   users            4096 feb 17 08:54 alejandro.maciasdelpozo
+drwxr-xr-x   2 alejandro.moreno795       users            4096 feb 17 08:54 alejandro.moreno795
+drwxr-xr-x   4 alejandro.picon           users            4096 feb 19 20:02 alejandro.picon
+drwxr-xr-x   2 alejandro.quintero2       users            4096 feb 17 08:54 alejandro.quintero2
+
+aura.mata@polifemo:/home$ ls -l /
+total 132
+drwxr-xr-x   2 root root  4096 mar 10  2025 bin
+drwxr-xr-x   4 root root  4096 feb 13  2024 boot
+drwxr-xr-x   2 root root  4096 dic 16  2019 cdrom
+drwxr-xr-x  20 root root  4200 ene 29 13:02 dev
+drwxr-xr-x 138 root root 12288 feb 23 19:54 etc
+drwxr-xr-x 178 root root 20480 feb 23 19:53 home
+lrwxrwxrwx   1 root root    34 jun 30  2023 initrd.img -> boot/initrd.img-4.15.0-213-generic
+lrwxrwxrwx   1 root root    34 jun 30  2023 initrd.img.old -> boot/initrd.img-4.15.0-212-generic
+drwxr-xr-x  23 root root  4096 dic 12  2022 lib
+drwxr-xr-x   2 root root  4096 dic 12  2022 lib64
+drwx------   2 root root 16384 dic 16  2019 lost+found
+drwxr-xr-x   2 root root  4096 ago  5  2019 media
+drwxr-xr-x   2 root root  4096 ago  5  2019 mnt
+drwxr-xr-x   2 root root  4096 ago  5  2019 opt
+dr-xr-xr-x 261 root root     0 ene 29 13:02 proc
+drwxr-xr-x   2 root root  4096 feb 19 14:03 raiz
+drwx------   7 root root 12288 ene 27 12:43 root
+drwxr-xr-x  30 root root  1000 feb 23 19:59 run
+drwxr-xr-x   2 root root 12288 sep  2  2024 sbin
+drwxr-xr-x   4 root root  4096 dic 16  2019 snap
+drwxr-xr-x   2 root root  4096 ago  5  2019 srv
+dr-xr-xr-x  13 root root     0 feb 19 10:51 sys
+drwxrwxrwt  13 root root  4096 feb 23 20:01 tmp
+drwxr-xr-x  13 root root  4096 feb 12  2024 usr
+drwxr-xr-x  15 root root  4096 dic 16  2019 var
+lrwxrwxrwx   1 root root    31 jun 30  2023 vmlinuz -> boot/vmlinuz-4.15.0-213-generic
+lrwxrwxrwx   1 root root    31 jun 30  2023 vmlinuz.old -> boot/vmlinuz-4.15.0-212-generic
+-rw-r--r--   1 root root   918 feb  2  2022 webmin-setup.out
+
+laura.mata@polifemo:~$ which ls
+/bin/ls
+laura.mata@polifemo:~$ ls -l /bin/ls
+-rwxr-xr-x 1 root root 133792 ene 18  2018 /bin/ls
+
+drwxr-xr-x   5 alejandro.santana1        users            4096 feb 23 12:24 alejandro.santana1
+drwxr-xr-x   2 alejandro.sanz            users            4096 feb 17 08:53 alejandro.sanz
+drwxr-xr-x   5 alicia.castilla           users            4096 feb 23 11:05 alicia.castilla
+drwx------  13 almudena                  almudena         4096 feb 19 14:39 almudena
+drwxr-xr-x   5 alvaro.lopez4             users            4096 feb 19 11:05 alvaro.lopez4
+drwxr-xr-x  19 alvaromanuel.martinez     users            4096 feb 19 20:04 alvaromanuel.martinez
+drwxr-xr-x   2 alvaro.marquez2           users            4096 feb 17 08:54 alvaro.marquez2
+drwxr-xr-x   2 alvaro.orta639            users            4096 feb 17 08:54 alvaro.orta639
+drwxr-xr-x   5 amir.albahech520          users            4096 feb 19 20:07 amir.albahech520
+drwxr-xr-x   4 anabelen.navidad          users            4096 feb 23 11:11 anabelen.navidad
+drwxr-xr-x   4 andres.bustillo           users            4096 feb 23 11:10 andres.bustillo
+drwxr-xr-x   5 angel.mesa                users            4096 feb 23 19:42 angel.mesa
+drwxr-xr-x   4 angel.toro                users            4096 feb 23 11:10 angel.toro
+drwxr-xr-x   5 antonio.escalante         users            4096 feb 19 19:29 antonio.escalante
+drwxr-xr-x   2 antoniojesus.baena        users            4096 feb 17 08:53 antoniojesus.baena
+drwxr-xr-x   2 antoniopablo.garcia       users            4096 feb 17 08:54 antoniopablo.garcia
+drwxr-xr-x   2 antonio.siles             users            4096 feb 17 08:54 antonio.siles
+drwxr-xr-x   5 antonio.ventura           users            4096 feb 19 11:04 antonio.ventura
+-rw-------   1 root                      root            27648 ene 29 13:00 aquota.user
+-rw-r--r--   1 root                      root             3486 mar 30  2025 .bashrc
+drwxr-xr-x   4 carla.delgado             users            4096 feb 23 11:09 carla.delgado
+drwxr-xr-x   4 carlos.delcastillo        users            4096 feb 23 19:17 carlos.delcastillo
+drwxr-xr-x   2 carlos.gallardo1          users            4096 feb 17 08:53 carlos.gallardo1
+drwxr-xr-x   2 carlos.lopez1             users            4096 feb 17 08:54 carlos.lopez1
+drwxr-xr-x   2 carlos.perez491           users            4096 feb 17 08:54 carlos.perez491
+drwxr-xr-x   2 carlos.salas              users            4096 feb 17 08:54 carlos.salas
+drwxr-xr-x   5 carmen.diaz4              users            4096 feb 19 20:00 carmen.diaz4
+drwxr-xr-x   2 carmen.perez790           users            4096 feb 17 08:54 carmen.perez790
+drwxr-xr-x   5 cristian.reina            users            4096 feb 19 14:31 cristian.reina
+drwxr-xr-x   2 cristina.cozar            users            4096 feb 17 08:53 cristina.cozar
+-rw-r--r--   1 root                      root         37028615 ene 27 11:57 cuentas_usuarios_2025.tgz
+drwxr-xr-x   2 daniel.carreno            users            4096 feb 17 08:54 daniel.carreno
+drwxr-xr-x   5 daniel.mairena            users            4096 feb 19 20:00 daniel.mairena
+drwxr-xr-x   5 david.bellido             users            4096 feb 23 13:19 david.bellido
+drwxr-xr-x   2 david.flores2             users            4096 feb 17 08:53 david.flores2
+drwxr-xr-x   4 david.moreno2             users            4096 feb 23 19:55 david.moreno2
+drwxr-xr-x   6 david.pampillon           users            4096 feb 23 13:16 david.pampillon
+drwxr-xr-x   2 david.vilaplana           users            4096 feb 17 08:54 david.vilaplana
+drwx------  13 alvaro.lopez4             almudena         4096 jun  2  2021 diego
+drwxr-xr-x   4 diego.lorente             users            4096 feb 23 19:51 diego.lorente
+drwxr-xr-x   2 emilian.scurtu            users            4096 feb 17 08:54 emilian.scurtu
+drwxr-xr-x   2 eulalio.bermejo811        users            4096 feb 17 08:53 eulalio.bermejo811
+drwxr-xr-x   4 fernando.carrero          users            4096 feb 23 19:16 fernando.carrero
+drwxr-xr-x   2 franciscojavier.bautista  users            4096 feb 17 08:53 franciscojavier.bautista
+drwxr-xr-x   4 franciscojavier.delmo     users            4096 feb 23 13:28 franciscojavier.delmo
+drwxr-xr-x   4 francisco.ligero1         users            4096 feb 23 12:41 francisco.ligero1
+drwxr-xr-x   2 gabriel.figueroa          users            4096 feb 17 08:53 gabriel.figueroa
+drwxr-xr-x   2 gabriel.limon             users            4096 feb 17 08:54 gabriel.limon
+drwxr-xr-x   4 halima.elhamidi           users            4096 feb 19 20:04 halima.elhamidi
+drwxr-xr-x   4 hamza.chouki107           users            4096 feb 19 20:01 hamza.chouki107
+drwxr-xr-x   4 hugo.doval                users            4096 feb 23 10:24 hugo.doval
+drwxr-xr-x   2 hugo.faraco               users            4096 feb 17 08:53 hugo.faraco
+drwxr-xr-x   2 ismael.aliano             users            4096 feb 17 08:53 ismael.aliano
+drwxr-xr-x   2 ivan.balastegui           users            4096 feb 17 08:54 ivan.balastegui
+drwxr-xr-x   2 izhan.estepa              users            4096 feb 17 08:53 izhan.estepa
+drwxr-xr-x   2 jacinto.paton228          users            4096 feb 17 08:54 jacinto.paton228
+drwxr-xr-x   5 jaime.delgado1            users            4096 feb 23 11:13 jaime.delgado1
+drwxr-xr-x   5 javier.bauzan             users            4096 feb 23 12:56 javier.bauzan
+drwxr-xr-x   2 javier.cortines           users            4096 feb 17 08:53 javier.cortines
+drwxr-xr-x   5 javier.hernandez2         users            4096 feb 19 11:04 javier.hernandez2
+drwxr-xr-x   5 javier.pareja             users            4096 feb 23 11:11 javier.pareja
+drwxr-xr-x   5 javierprudencio.gonzalez  users            4096 feb 19 10:56 javierprudencio.gonzalez
+drwxr-xr-x   2 javier.vazquez1           users            4096 feb 17 08:54 javier.vazquez1
+drwxr-xr-x   2 jesus.cruz1               users            4096 feb 17 08:53 jesus.cruz1
+drwxr-xr-x   2 jesusdavid.calvente083    users            4096 feb 17 08:53 jesusdavid.calvente083
+drwxr-xr-x   2 jesus.leyva               users            4096 feb 17 08:54 jesus.leyva
+drwxr-xr-x   5 jesus.pinto               users            4096 feb 19 10:43 jesus.pinto
+drwxr-xr-x   5 jesus.saez                users            4096 feb 19 20:01 jesus.saez
+drwx------  18 root                      root             4096 sep 17  2018 jldo
+drwxr-xr-x   5 joaquin.mora              users            4096 feb 19 20:00 joaquin.mora
+drwxr-xr-x   4 jorgeenrique.marquez      users            4096 feb 19 10:46 jorgeenrique.marquez
+drwxr-xr-x   2 josealberto.avila971      users            4096 feb 17 08:53 josealberto.avila971
+drwxr-xr-x   4 josealberto.gutierrez     users            4096 feb 23 13:20 josealberto.gutierrez
+drwxr-xr-x   5 joseangel.leon            users            4096 feb 19 10:58 joseangel.leon
+drwxr-xr-x   5 joseantonio.alvaro        users            4096 feb 19 11:04 joseantonio.alvaro
+drwxr-xr-x   4 joseantonio.cadenas       users            4096 feb 19 11:04 joseantonio.cadenas
+drwxr-xr-x   4 joseantonio.davila        users            4096 feb 23 19:58 joseantonio.davila
+drwxr-xr-x   4 joseantonio.gonzalez1     users            4096 feb 23 19:23 joseantonio.gonzalez1
+drwxr-xr-x   5 joseantonio.manzanera     users            4096 feb 23 11:13 joseantonio.manzanera
+drwxr-xr-x   5 jose.camero               users            4096 feb 23 11:10 jose.camero
+drwxr-xr-x   2 josefrancisco.monclova    users            4096 feb 17 08:54 josefrancisco.monclova
+drwxr-xr-x   5 joselorenzo.perez         users            4096 feb 19 19:36 joselorenzo.perez
+drwx------   4 root                      root             4096 mar 27  2019 joseluis.alvarez
+drwxr-xr-x   5 josemanuel.gonzalez3      users            4096 feb 23 11:11 josemanuel.gonzalez3
+drwxr-xr-x   4 josemaria.cifuentes       users            4096 feb 23 19:20 josemaria.cifuentes
+drwx------  21 jose.ponce                jose.ponce       4096 jul 17  2025 jose.ponce
+drwxr-xr-x   5 jose.veiga                users            4096 feb 23 12:24 jose.veiga
+drwxr-xr-x   2 josevicente.gil           users            4096 feb 17 08:54 josevicente.gil
+drwxr-xr-x   5 juanantonio.roldan        users            4096 feb 19 11:16 juanantonio.roldan
+drwxr-xr-x   4 juancarlos.alvarado       users            4096 feb 23 11:13 juancarlos.alvarado
+drwxr-xr-x   5 juancarlos.lepe           users            4096 feb 23 12:54 juancarlos.lepe
+drwxr-xr-x   5 juanfrancisco.huertas     users            4096 feb 23 12:31 juanfrancisco.huertas
+drwxr-xr-x   2 juan.hernandez477         users            4096 feb 17 08:54 juan.hernandez477
+drwxr-xr-x   5 juanmanuel.vazquez1       users            4096 feb 19 11:05 juanmanuel.vazquez1
+drwxr-xr-x   4 juanpablo.mejias          users            4096 feb 23 19:19 juanpablo.mejias
+drwxr-xr-x   2 juan.palop609             users            4096 feb 17 08:54 juan.palop609
+drwxr-xr-x   4 juanrafael.reyes          users            4096 feb 23 13:28 juanrafael.reyes
+drwxr-xr-x   4 julio                     julio            4096 feb 19 14:29 julio
+drwxr-xr-x   4 julio.carrasco1           users            4096 feb 23 11:14 julio.carrasco1
+drwxr-xr-x   2 kevinjhosue.quispe        users            4096 feb 17 08:54 kevinjhosue.quispe
+drwxr-xr-x   5 laura.fernandez3          users            4096 feb 19 11:04 laura.fernandez3
+drwxr-xr-x   5 laura.mata                users            4096 feb 23 19:54 laura.mata
+drwx------   2 root                      root            16384 feb 10  2014 lost+found
+drwxr-xr-x   5 luisairam.saavedra        users            4096 feb 23 19:54 luisairam.saavedra
+drwxr-xr-x   4 luis.arjona               users            4096 feb 23 11:10 luis.arjona
+drwxr-xr-x   2 luis.torvisco             users            4096 feb 17 08:54 luis.torvisco
+drwxr-xr-x   2 manuel.bono               users            4096 feb 17 08:53 manuel.bono
+drwxr-xr-x   4 manuel.cobos1             users            4096 feb 23 11:14 manuel.cobos1
+drwxr-xr-x   5 manuelfernando.quintero   users            4096 feb 19 20:02 manuelfernando.quintero
+drwxr-xr-x   2 manuel.jara               users            4096 feb 17 08:54 manuel.jara
+drwxr-xr-x   4 manueljesus.gonzalez669   users            4096 feb 23 19:35 manueljesus.gonzalez669
+drwxr-xr-x   2 manuel.martin4            users            4096 feb 17 08:54 manuel.martin4
+drwxr-xr-x   4 marcos.macias             users            4096 feb 23 11:13 marcos.macias
+drwxr-xr-x   5 maria.trigo               users            4096 feb 19 14:43 maria.trigo
+drwxr-xr-x   2 mario.cerezo              users            4096 feb 17 08:53 mario.cerezo
+drwxr-xr-x   2 marta.espino              users            4096 feb 17 08:54 marta.espino
+drwxr-xr-x   5 marta.huelva              users            4096 feb 23 13:28 marta.huelva
+drwxr-xr-x   5 mercedes.nogueira         users            4096 feb 19 20:00 mercedes.nogueira
+drwx------   6 mguerrero                 mguerrero        4096 feb  2 20:20 mguerrero
+drwxr-xr-x   2 miguelangel.acevedo786    users            4096 feb 17 08:53 miguelangel.acevedo786
+drwxr-xr-x   5 miguelangel.cortes        users            4096 feb 23 13:19 miguelangel.cortes
+drwxr-xr-x   5 miguelangel.rodriguez2    users            4096 feb 19 14:36 miguelangel.rodriguez2
+drwxr-xr-x   5 miguelangel.vizcaino      users            4096 feb 19 20:01 miguelangel.vizcaino
+drwxr-xr-x   4 miguel.marquez1           users            4096 feb 23 11:14 miguel.marquez1
+drwxr-xr-x   2 milagrosa.rivero          users            4096 feb 17 08:54 milagrosa.rivero
+drwxr-xr-x   2 mohammed.belahfid         users            4096 feb 17 08:53 mohammed.belahfid
+drwxr-xr-x   2 neizan.martinez           users            4096 feb 17 08:54 neizan.martinez
+drwxr-xr-x   2 nicolas.fernandez1        users            4096 feb 17 08:53 nicolas.fernandez1
+drwxr-xr-x   4 nicolas.lopezarenas       users            4096 feb 19 20:04 nicolas.lopezarenas
+drwxr-xr-x   2 oscar.gavilanez           users            4096 feb 17 08:54 oscar.gavilanez
+drwxr-xr-x   2 oscarmanuel.garcia        users            4096 feb 17 08:54 oscarmanuel.garcia
+drwxr-xr-x   6 oskar.ivanov              users            4096 feb 20 21:38 oskar.ivanov
+drwxr-xr-x   4 pablo.chacon              users            4096 feb 23 11:05 pablo.chacon
+drwxr-xr-x   4 pablo.ramirez2            users            4096 feb 23 11:11 pablo.ramirez2
+drwxr-xr-x   2 pablo.regidor             users            4096 feb 17 08:54 pablo.regidor
+drwxr-xr-x   2 pablo.saldana             users            4096 feb 17 08:54 pablo.saldana
+drwx------   2 paraquota                 users            4096 feb 20  2017 paraquota
+drwxr-xr-x   5 paula.carrionhernandez    users            4096 feb 23 13:35 paula.carrionhernandez
+drwx------   6 pedrito2                  users            4096 mar 30  2022 pedrito2
+drwx------  40 pedro                     pedro           12288 feb 23 19:21 pedro
+drwx------   5 pedro                     pedro            4096 mar 16  2023 pedro.abad
+drwxr-xr-x   2 pedro.delgado028          users            4096 feb 17 08:53 pedro.delgado028
+drwx------   5 pedroev                   users            4096 jun 19  2024 pedroev
+drwx------   5 pedrosol                  users            4096 abr  1  2025 pedrosol
+drwxr-xr-x   2 placido.martin            users            4096 feb 17 08:54 placido.martin
+-rw-r--r--   1 root                      root              675 mar 28  2025 .profile
+drwxr-xr-x   5 ramon.cabaco              users            4096 feb 23 13:03 ramon.cabaco
+drwx------   2 root                      root             4096 ene 27 11:51 RESPALDOS
+drwxr-xr-x   5 ricardo.corbalan          users            4096 feb 19 11:18 ricardo.corbalan
+drwxr-xr-x   2 romayssae.alaoui          users            4096 feb 17 08:53 romayssae.alaoui
+drwxr-xr-x   2 sadieisabel.cowan         users            4096 feb 17 08:53 sadieisabel.cowan
+drwxr-xr-x   2 salvador.bolance          users            4096 feb 17 08:53 salvador.bolance
+drwxr-xr-x   4 sandro.arias              users            4096 feb 23 19:15 sandro.arias
+drwxr-xr-x   5 santiago.moreno1          users            4096 feb 19 11:07 santiago.moreno1
+drwxr-xr-x   2 sauljose.carbajosa        users            4096 feb 17 08:53 sauljose.carbajosa
+drwx------   4 sebastian.contreras       users            4096 feb 23 19:53 sebastian.contreras
+drwxr-xr-x   4 sergio.calzado            users            4096 feb 19 11:04 sergio.calzado
+drwxr-xr-x  12 pedro                     pedro            4096 feb 25  2025 so
+drwx------   2 root                      root             4096 feb 24  2017 so1
+drwxr-xr-x   2 souad.khattabi            users            4096 feb 17 08:54 souad.khattabi
+drwxr-xr-x   2 tareqmohamed.daraldeek    users            4096 feb 17 08:53 tareqmohamed.daraldeek
+drwx------   5 tiagofabian.algarilla     users            4096 feb 19 11:32 tiagofabian.algarilla
+drwxr-xr-x   6 tomas.lozano              users            4096 feb 23 19:11 tomas.lozano
+drwx------  12 ttjp01                    users            4096 abr  7  2025 ttjp01
+-rw-rw-r--   1 pedro                     pedro      6655619072 feb 18 17:49 ubuntu-24.04.4-desktop-amd64.iso
+drwx------  85 velez                     velez            4096 feb 23 13:28 velez
+drwxr-xr-x   4 victor.borrero581         users            4096 feb 23 11:14 victor.borrero581
+drwxr-xr-x   2 victormanuel.molina       users            4096 feb 17 08:54 victormanuel.molina
+drwxr-xr-x   2 violeta.delgado           users            4096 feb 17 08:53 violeta.delgado
+drwxr-xr-x   2 wassim.bensghir           users            4096 feb 17 08:53 wassim.bensghir
+
+
+laura.mata@polifemo:~$ help
+GNU bash, version 4.4.20(1)-release (x86_64-pc-linux-gnu)
+These shell commands are defined internally.  Type `help' to see this list.
+Type `help name' to find out more about the function `name'.
+Use `info bash' to find out more about the shell in general.
+Use `man -k' or `info' to find out more about commands not in this list.
+
+A star (*) next to a name means that the command is disabled.
+
+ job_spec [&]                                          history [-c] [-d offset] [n] or history -anrw [fil>
+ (( expression ))                                      if COMMANDS; then COMMANDS; [ elif COMMANDS; then >
+ . filename [arguments]                                jobs [-lnprs] [jobspec ...] or jobs -x command [ar>
+ :                                                     kill [-s sigspec | -n signum | -sigspec] pid | job>
+ [ arg... ]                                            let arg [arg ...]
+ [[ expression ]]                                      local [option] name[=value] ...
+ alias [-p] [name[=value] ... ]                        logout [n]
+ bg [job_spec ...]                                     mapfile [-d delim] [-n count] [-O origin] [-s coun>
+ bind [-lpsvPSVX] [-m keymap] [-f filename] [-q name>  popd [-n] [+N | -N]
+ break [n]                                             printf [-v var] format [arguments]
+ builtin [shell-builtin [arg ...]]                     pushd [-n] [+N | -N | dir]
+ caller [expr]                                         pwd [-LP]
+ case WORD in [PATTERN [| PATTERN]...) COMMANDS ;;].>  read [-ers] [-a array] [-d delim] [-i text] [-n nc>
+ cd [-L|[-P [-e]] [-@]] [dir]                          readarray [-n count] [-O origin] [-s count] [-t] [>
+ command [-pVv] command [arg ...]                      readonly [-aAf] [name[=value] ...] or readonly -p
+ compgen [-abcdefgjksuv] [-o option] [-A action] [-G>  return [n]
+ complete [-abcdefgjksuv] [-pr] [-DE] [-o option] [->  select NAME [in WORDS ... ;] do COMMANDS; done
+ compopt [-o|+o option] [-DE] [name ...]               set [-abefhkmnptuvxBCHP] [-o option-name] [--] [ar>
+ continue [n]                                          shift [n]
+ coproc [NAME] command [redirections]                  shopt [-pqsu] [-o] [optname ...]
+ declare [-aAfFgilnrtux] [-p] [name[=value] ...]       source filename [arguments]
+ dirs [-clpv] [+N] [-N]                                suspend [-f]
+ disown [-h] [-ar] [jobspec ... | pid ...]             test [expr]
+ echo [-neE] [arg ...]                                 time [-p] pipeline
+ enable [-a] [-dnps] [-f filename] [name ...]          times
+ eval [arg ...]                                        trap [-lp] [[arg] signal_spec ...]
+ exec [-cl] [-a name] [command [arguments ...]] [red>  true
+ exit [n]                                              type [-afptP] name [name ...]
+ export [-fn] [name[=value] ...] or export -p          typeset [-aAfFgilnrtux] [-p] name[=value] ...
+ false                                                 ulimit [-SHabcdefiklmnpqrstuvxPT] [limit]
+ fc [-e ename] [-lnr] [first] [last] or fc -s [pat=r>  umask [-p] [-S] [mode]
+ fg [job_spec]                                         unalias [-a] name [name ...]
+ for NAME [in WORDS ... ] ; do COMMANDS; done          unset [-f] [-v] [-n] [name ...]
+ for (( exp1; exp2; exp3 )); do COMMANDS; done         until COMMANDS; do COMMANDS; done
+ function name { COMMANDS ; } or name () { COMMANDS >  variables - Names and meanings of some shell varia>
+ getopts optstring name [arg]                          wait [-n] [id ...]
+ hash [-lr] [-p pathname] [-dt] [name ...]             while COMMANDS; do COMMANDS; done
+ help [-dms] [pattern ...]                             { COMMANDS ; }
+laura.mata@polifemo:~$ ls -l/s
+ls: invalid option -- '/'
+Try 'ls --help' for more information.
+laura.mata@polifemo:~$ ls -l /s
+ls: cannot access '/s': No such file or directory
+laura.mata@polifemo:~$ which ls
+/bin/ls
+laura.mata@polifemo:~$ ls -l /bin/ls
+-rwxr-xr-x 1 root root 133792 ene 18  2018 /bin/ls
+laura.mata@polifemo:~$ man
+What manual page do you want?
+laura.mata@polifemo:~$ man ls
+laura.mata@polifemo:~$ man ls
+laura.mata@polifemo:~$ man less
+laura.mata@polifemo:~$ help cd
+cd: cd [-L|[-P [-e]] [-@]] [dir]
+    Change the shell working directory.
+    
+    Change the current directory to DIR.  The default DIR is the value of the
+    HOME shell variable.
+    
+    The variable CDPATH defines the search path for the directory containing
+    DIR.  Alternative directory names in CDPATH are separated by a colon (:).
+    A null directory name is the same as the current directory.  If DIR begins
+    with a slash (/), then CDPATH is not used.
+    
+    If the directory is not found, and the shell option `cdable_vars' is set,
+    the word is assumed to be  a variable name.  If that variable has a value,
+    its value is used for DIR.
+    
+    Options:
+      -L	force symbolic links to be followed: resolve symbolic
+    		links in DIR after processing instances of `..'
+      -P	use the physical directory structure without following
+    		symbolic links: resolve symbolic links in DIR before
+    		processing instances of `..'
+      -e	if the -P option is supplied, and the current working
+    		directory cannot be determined successfully, exit with
+    		a non-zero status
+      -@	on systems that support it, present a file with extended
+    		attributes as a directory containing the file attributes
+    
+    The default is to follow symbolic links, as if `-L' were specified.
+    `..' is processed by removing the immediately previous pathname component
+    back to a slash or the beginning of DIR.
+    
+    Exit Status:
+    Returns 0 if the directory is changed, and if $PWD is set successfully when
+

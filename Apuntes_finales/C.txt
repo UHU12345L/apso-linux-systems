@@ -1,0 +1,6 @@
+C
+
+llamadas al sistema
+no propias de lenguaje sino de sistema operativo
+ej: printf es una funcion de lisbreria
+write es una funcion que proporciona linux, en otro sistema operativo no funciona porque no es del lenguaje
